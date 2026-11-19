@@ -1,0 +1,74 @@
+import datetime
+from sqlalchemy import Column, DateTime, Float, ForeignKey, Integer, String, Text
+from sqlalchemy.orm import declarative_base, relationship
+
+Base = declarative_base()
+
+
+class BusinessProfile(Base):
+    __tablename__ = "business_profiles"
+
+    id = Column(Integer, primary_key=True, index=True)
+    business_name = Column(String(150), unique=True, index=True, nullable=False)
+    owner_name = Column(String(100), nullable=False)
+    category = Column(String(50), nullable=False)
+    description = Column(Text, nullable=True)
+    phone_number = Column(String(25), nullable=False)
+    whatsapp_number = Column(String(25), nullable=False)
+    location = Column(String(100), default="UNZA Main Campus", nullable=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+    products = relationship(
+        "Product", back_populates="business", cascade="all, delete-orphan"
+    )
+    services = relationship(
+        "Service", back_populates="business", cascade="all, delete-orphan"
+    )
+    portfolio = relationship(
+        "PortfolioItem", back_populates="business", cascade="all, delete-orphan"
+    )
+
+
+class Product(Base):
+    __tablename__ = "products"
+
+    id = Column(Integer, primary_key=True, index=True)
+    business_id = Column(Integer, ForeignKey("business_profiles.id"), nullable=False)
+    title = Column(String(150), nullable=False)
+    price_zmw = Column(Float, nullable=False)
+    condition = Column(String(50), nullable=False)
+    category = Column(String(50), nullable=False)
+    description = Column(Text, nullable=True)
+    image_url = Column(Text, nullable=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+    business = relationship("BusinessProfile", back_populates="products")
+
+
+class Service(Base):
+    __tablename__ = "services"
+
+    id = Column(Integer, primary_key=True, index=True)
+    business_id = Column(Integer, ForeignKey("business_profiles.id"), nullable=False)
+    title = Column(String(150), nullable=False)
+    rate_zmw = Column(Float, nullable=False)
+    category = Column(String(50), nullable=True)
+    description = Column(Text, nullable=False)
+    delivery_time = Column(String(50), nullable=False)
+    image_url = Column(Text, nullable=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+    business = relationship("BusinessProfile", back_populates="services")
+
+
+class PortfolioItem(Base):
+    __tablename__ = "portfolio_items"
+
+    id = Column(Integer, primary_key=True, index=True)
+    business_id = Column(Integer, ForeignKey("business_profiles.id"), nullable=False)
+    title = Column(String(150), nullable=False)
+    description = Column(Text, nullable=False)
+    image_url = Column(Text, nullable=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+    business = relationship("BusinessProfile", back_populates="portfolio")

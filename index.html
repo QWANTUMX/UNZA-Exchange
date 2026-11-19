@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>UNZA Exchange | Student Business Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            abyss: {
+              950: '#041219',
+              900: '#071B24',
+              800: '#0D2B38',
+              700: '#153E4F'
+            },
+            glacier: {
+              50: '#F2F9FA',
+              100: '#E5F2F4',
+              200: '#CBE5E9',
+              300: '#9FE2DC',
+              400: '#7CD3CB',
+              500: '#49B5AC'
+            },
+            slatex: {
+              50: '#F8FAFC',
+              100: '#F1F5F9',
+              200: '#E2E8F0',
+              400: '#94A3B8',
+              500: '#64748B',
+              600: '#475569',
+              700: '#334155',
+              900: '#0B1D26'
+            },
+            whatsapp: {
+              500: '#10B981',
+              600: '#059669'
+            }
+          },
+          boxShadow: {
+            'card-soft': '0 12px 32px -10px rgba(7, 27, 36, 0.08)',
+            'hero-glass': '0 24px 60px -15px rgba(2, 12, 18, 0.55)',
+            'mint-glow': '0 10px 28px -6px rgba(159, 226, 220, 0.45)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #ffffff;
+      color: #0B1D26;
+    }
+
+    img, svg, video, canvas, input, select, textarea, button {
+      max-width: 100%;
+    }
+
+    /* Deep Oceanic & Mountain Hero Atmosphere matching reference */
+    .novara-hero-surface {
+      background:
+        radial-gradient(circle at 78% 36%, rgba(86, 179, 173, 0.34) 0%, rgba(13, 43, 56, 0.12) 42%, transparent 70%),
+        linear-gradient(135deg, #041219 0%, #071D27 48%, #0E3442 100%);
+    }
+
+    .glass-panel {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(159, 226, 220, 0.24);
+    }
+
+    .glass-subcard {
+      background: rgba(7, 27, 36, 0.48);
+      border: 1px solid rgba(159, 226, 220, 0.18);
+    }
+
+    .btn-mint {
+      background-color: #9FE2DC;
+      color: #051922;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-mint:hover {
+      background-color: #B4ECE7;
+    }
+
+    .btn-mint:active {
+      transform: scale(0.98);
+    }
+
+    .btn-abyss {
+      background-color: #071B24;
+      color: #ffffff;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-abyss:hover {
+      background-color: #0D2B38;
+    }
+
+    .tactile-card {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tactile-card:hover {
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full overflow-x-hidden flex flex-col antialiased selection:bg-glacier-300 selection:text-abyss-950">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 flex flex-col gap-3 sm:max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== TOP NAVIGATION BAR (DEEP ABYSSAL HEADER) ==================== -->
+  <header class="sticky top-0 z-40 w-full bg-abyss-950/95 backdrop-blur-md border-b border-white/10 text-white">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 min-w-0">
+      <!-- Geometric Triangle Brand Mark -->
+      <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer min-w-0 shrink" onclick="navigateTo('marketplace')">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/5 border border-glacier-300/25 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 28 24" fill="none">
+            <path d="M12 2L2 22H16L12 2Z" fill="#9FE2DC" />
+            <path d="M17 9L11 22H26L17 9Z" fill="#49B5AC" fill-opacity="0.85" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <span class="font-bold text-base sm:text-xl tracking-tight text-white block leading-none truncate">
+            UNZA Exchange
+          </span>
+          <span class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-glacier-300/80 block mt-1 truncate">
+            Campus Commerce
+          </span>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation Links (Underlined Minimal Tabs) -->
+      <nav class="hidden md:flex items-center gap-8">
+        <button onclick="navigateTo('marketplace')" id="nav-marketplace" class="nav-tab py-2 text-sm font-medium text-white border-b-2 border-glacier-300 transition-all">
+          Explore
+        </button>
+        <button onclick="navigateTo('directory')" id="nav-directory" class="nav-tab py-2 text-sm font-medium text-slate-300 hover:text-white border-b-2 border-transparent transition-all">
+          Businesses
+        </button>
+        <button onclick="navigateTo('dashboard')" id="nav-dashboard" class="nav-tab py-2 text-sm font-medium text-slate-300 hover:text-white border-b-2 border-transparent transition-all">
+          My Business
+        </button>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button onclick="focusMarketplaceSearch()" aria-label="Search campus listings" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full text-slate-200 hover:text-glacier-300 hover:bg-white/5 flex items-center justify-center transition-colors shrink-0">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+
+        <button onclick="openRegisterModal()" class="btn-mint px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-mint-glow flex items-center gap-1.5 whitespace-nowrap">
+          <span>Create Store</span>
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Bar -->
+    <div class="flex md:hidden border-t border-white/10 bg-abyss-950 px-2 py-1.5 gap-1 w-full">
+      <button onclick="navigateTo('marketplace')" id="mob-nav-marketplace" class="mob-tab flex-1 min-w-0 py-2 px-1 rounded-full text-[11px] font-semibold bg-glacier-300 text-abyss-950 text-center truncate">
+        Explore
+      </button>
+      <button onclick="navigateTo('directory')" id="mob-nav-directory" class="mob-tab flex-1 min-w-0 py-2 px-1 rounded-full text-[11px] font-medium text-slate-300 text-center truncate">
+        Businesses
+      </button>
+      <button onclick="navigateTo('dashboard')" id="mob-nav-dashboard" class="mob-tab flex-1 min-w-0 py-2 px-1 rounded-full text-[11px] font-medium text-slate-300 text-center truncate">
+        My Business
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: CAMPUS MARKETPLACE ==================== -->
+  <div id="view-marketplace" class="w-full min-w-0">
+
+    <!-- Full-Bleed Dark Oceanic Hero Section -->
+    <section class="novara-hero-surface relative w-full text-white overflow-hidden">
+      <!-- Subtle Mountain Silhouette SVG Backdrop -->
+      <svg class="absolute bottom-0 left-0 right-0 w-full h-44 sm:h-64 pointer-events-none opacity-35" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path fill="#030D12" d="M0,256L180,192L360,245L580,128L790,224L1040,144L1260,218L1440,176L1440,320L0,320Z"></path>
+        <path fill="#071B24" fill-opacity="0.7" d="M0,288L240,224L490,272L740,176L980,256L1220,192L1440,240L1440,320L0,320Z"></path>
+      </svg>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-16 sm:pb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left Editorial Headline Column -->
+          <div class="lg:col-span-6 space-y-5 sm:space-y-6">
+            <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-glacier-300/90">
+              CAMPUS COMMERCE. DIRECT CONNECTIONS.
+            </p>
+            <h1 class="text-3xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-white leading-[1.1]">
+              Student Ideas.
+              <span class="block text-glacier-300">Campus Growth.</span>
+            </h1>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-lg">
+              Discover student-run brands, browse campus products and services, and connect directly with sellers on WhatsApp for fast, trusted deals.
+            </p>
+            <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+              <button onclick="openRegisterModal()" class="btn-mint px-6 py-3.5 rounded-full text-sm font-semibold shadow-mint-glow inline-flex items-center justify-center gap-2">
+                <span>Launch Your Store</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                </svg>
+              </button>
+              <button onclick="navigateTo('directory')" class="px-6 py-3.5 rounded-full text-sm font-medium text-white border border-white/25 bg-white/5 hover:bg-white/10 inline-flex items-center justify-center gap-2.5 transition-colors">
+                <span class="w-6 h-6 rounded-full border border-glacier-300/60 flex items-center justify-center text-glacier-300">
+                  <svg class="w-3 h-3 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                </span>
+                <span>Explore Directory</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Frosted Glass Live Hub Overview Card -->
+          <div class="lg:col-span-6">
+            <div class="glass-panel rounded-3xl p-5 sm:p-7 shadow-hero-glass space-y-5">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-xs font-medium text-slate-300 block">Live Campus Marketplace</span>
+                  <div class="flex items-baseline gap-2.5 mt-1">
+                    <span id="hero-total-listings" class="text-2xl sm:text-4xl font-bold text-white tracking-tight">0 Listings</span>
+                  </div>
+                  <span class="inline-flex items-center gap-1 text-xs font-semibold text-glacier-300 mt-1">
+                    <span>↑ Direct WhatsApp Checkout</span>
+                    <span class="text-slate-400 font-normal">• Great East Road</span>
+                  </span>
+                </div>
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-200 border border-white/20 bg-white/5 shrink-0">
+                  UNZA Hub
+                </span>
+              </div>
+
+              <!-- 3 Frosted Mini Metric Cards -->
+              <div class="grid grid-cols-3 gap-2.5 sm:gap-3 pt-1">
+                <div class="glass-subcard rounded-2xl p-3 sm:p-3.5">
+                  <svg class="w-4 h-4 text-glacier-300 mb-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5" />
+                  </svg>
+                  <span class="text-[10px] sm:text-[11px] text-slate-300 block">Student Stores</span>
+                  <span id="hero-biz-count" class="text-xs sm:text-sm font-bold text-white mt-0.5 block">0 Active</span>
+                </div>
+                <div class="glass-subcard rounded-2xl p-3 sm:p-3.5">
+                  <svg class="w-4 h-4 text-glacier-300 mb-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                  </svg>
+                  <span class="text-[10px] sm:text-[11px] text-slate-300 block">Deal Channel</span>
+                  <span class="text-xs sm:text-sm font-bold text-white mt-0.5 block">WhatsApp</span>
+                </div>
+                <div class="glass-subcard rounded-2xl p-3 sm:p-3.5">
+                  <svg class="w-4 h-4 text-glacier-300 mb-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                  <span class="text-[10px] sm:text-[11px] text-slate-300 block">Campus Meet</span>
+                  <span class="text-xs sm:text-sm font-bold text-white mt-0.5 block">Verified</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Trust Strip inside Dark Hero -->
+        <div class="mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-6 sm:gap-10 text-xs font-medium text-slate-200">
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-glacier-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+              <span>Student-Led Brands</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-glacier-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Direct WhatsApp Deals</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-glacier-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Created by QUANTUM technologies</span>
+            </div>
+          </div>
+          <span class="text-xs italic text-glacier-300/80 hidden sm:inline">Built by QUANTUM technologies.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CRISP WHITE SECTION: CATEGORIES & LIVE MARKETPLACE ==================== -->
+    <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12 w-full min-w-0">
+
+      <!-- Section Heading (Matches "OUR SERVICES / Financial Guidance for Every Stage of Life.") -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="space-y-2 max-w-xl">
+          <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-slatex-500">CAMPUS CATEGORIES</span>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-slatex-900 leading-[1.15]">
+            Marketplace Solutions for Every Campus Need.
+          </h2>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 lg:max-w-lg">
+          <p class="text-xs sm:text-sm text-slatex-600 leading-relaxed">
+            From study materials and tech repairs to tutoring and campus food, filter listings or connect straight with student sellers.
+          </p>
+          <button onclick="resetFilters()" class="px-5 py-2.5 rounded-full text-xs font-semibold bg-glacier-100 hover:bg-glacier-200 text-abyss-900 inline-flex items-center gap-1.5 shrink-0 self-start sm:self-auto transition-colors">
+            <span>View All</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Ice-Blue Category Quick-Filter Cards (Matches Reference 5-Card Row) -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-5">
+        <button onclick="quickSelectCategory('Electronics')" class="tactile-card text-left rounded-2xl bg-glacier-50 hover:bg-glacier-100 border border-glacier-200/70 p-5 flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-glacier-200/70 text-abyss-800 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm sm:text-base text-slatex-900 leading-snug">Electronics &amp; Tech</h3>
+              <p class="text-xs text-slatex-600 mt-1 line-clamp-2">Laptops, accessories, and fast student repairs.</p>
+            </div>
+          </div>
+          <span class="w-8 h-8 rounded-full border border-slatex-200 bg-white text-abyss-900 flex items-center justify-center text-xs">→</span>
+        </button>
+
+        <button onclick="quickSelectCategory('Tutoring')" class="tactile-card text-left rounded-2xl bg-glacier-50 hover:bg-glacier-100 border border-glacier-200/70 p-5 flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-glacier-200/70 text-abyss-800 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm sm:text-base text-slatex-900 leading-snug">Academic Tutoring</h3>
+              <p class="text-xs text-slatex-600 mt-1 line-clamp-2">Peer-led tutorials and exam prep sessions.</p>
+            </div>
+          </div>
+          <span class="w-8 h-8 rounded-full border border-slatex-200 bg-white text-abyss-900 flex items-center justify-center text-xs">→</span>
+        </button>
+
+        <button onclick="quickSelectCategory('Design & Tech')" class="tactile-card text-left rounded-2xl bg-glacier-50 hover:bg-glacier-100 border border-glacier-200/70 p-5 flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-glacier-200/70 text-abyss-800 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm sm:text-base text-slatex-900 leading-snug">Design &amp; Coding</h3>
+              <p class="text-xs text-slatex-600 mt-1 line-clamp-2">Posters, branding, websites, and software.</p>
+            </div>
+          </div>
+          <span class="w-8 h-8 rounded-full border border-slatex-200 bg-white text-abyss-900 flex items-center justify-center text-xs">→</span>
+        </button>
+
+        <button onclick="quickSelectCategory('Books & Study')" class="tactile-card text-left rounded-2xl bg-glacier-50 hover:bg-glacier-100 border border-glacier-200/70 p-5 flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-glacier-200/70 text-abyss-800 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm sm:text-base text-slatex-900 leading-snug">Books &amp; Notes</h3>
+              <p class="text-xs text-slatex-600 mt-1 line-clamp-2">Textbooks, past papers, and study guides.</p>
+            </div>
+          </div>
+          <span class="w-8 h-8 rounded-full border border-slatex-200 bg-white text-abyss-900 flex items-center justify-center text-xs">→</span>
+        </button>
+
+        <button onclick="quickSelectCategory('Food & Snacks')" class="col-span-2 sm:col-span-1 tactile-card text-left rounded-2xl bg-glacier-50 hover:bg-glacier-100 border border-glacier-200/70 p-5 flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-glacier-200/70 text-abyss-800 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm sm:text-base text-slatex-900 leading-snug">Hostel Snacks</h3>
+              <p class="text-xs text-slatex-600 mt-1 line-clamp-2">Fresh meals, wraps, and late-night delivery.</p>
+            </div>
+          </div>
+          <span class="w-8 h-8 rounded-full border border-slatex-200 bg-white text-abyss-900 flex items-center justify-center text-xs">→</span>
+        </button>
+      </div>
+
+      <!-- Search & Filter Pill Controls -->
+      <div class="flex flex-col lg:flex-row gap-3 sm:gap-4 items-stretch lg:items-center justify-between bg-glacier-50 p-3 sm:p-4 rounded-3xl border border-glacier-200/80 w-full min-w-0">
+        <div class="relative flex-1 min-w-0">
+          <svg class="w-5 h-5 text-slatex-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input id="search-input" type="text" oninput="renderMarketplace()" placeholder="Search products, services, or student businesses..." class="w-full pl-11 pr-4 py-3 rounded-full bg-white text-sm text-slatex-900 placeholder-slatex-400 border border-slatex-200 focus:outline-none focus:border-abyss-800 transition-all" />
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 max-w-full">
+          <button onclick="setTypeFilter('all')" id="filter-type-all" class="type-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-abyss-900 text-white transition-all">
+            All Items
+          </button>
+          <button onclick="setTypeFilter('product')" id="filter-type-product" class="type-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white text-slatex-600 border border-slatex-200 hover:bg-glacier-100 transition-all">
+            Products
+          </button>
+          <button onclick="setTypeFilter('service')" id="filter-type-service" class="type-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white text-slatex-600 border border-slate-200 hover:bg-glacier-100 transition-all">
+            Services
+          </button>
+        </div>
+
+        <select id="category-filter" onchange="renderMarketplace()" class="w-full lg:w-auto px-4 py-3 rounded-full bg-white text-xs font-semibold text-slatex-700 border border-slatex-200 focus:border-abyss-800 focus:outline-none cursor-pointer">
+          <option value="All">All Categories</option>
+          <option value="Electronics">Electronics &amp; Gadgets</option>
+          <option value="Books & Study">Books &amp; Study Notes</option>
+          <option value="Tutoring">Academic Tutoring</option>
+          <option value="Design & Tech">Design, Coding &amp; Media</option>
+          <option value="Fashion & Lifestyle">Fashion &amp; Dorm Essentials</option>
+          <option value="Food & Snacks">Campus Snacks &amp; Catering</option>
+        </select>
+      </div>
+
+      <!-- Live Marketplace Listings Grid -->
+      <div id="marketplace-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 w-full"></div>
+
+      <!-- Split Banner + Testimonial Card (Matches "A Partner in What's Next." + Quote Box) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 pt-2">
+        <div class="lg:col-span-8 novara-hero-surface rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden flex flex-col justify-between min-h-[240px]">
+          <div class="relative z-10 max-w-md space-y-3">
+            <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-glacier-300">FOR STUDENT ENTREPRENEURS</span>
+            <h3 class="text-2xl sm:text-3xl font-bold leading-tight">
+              A Partner in Campus Growth.
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Set up your digital storefront in minutes, showcase your portfolio, and let classmates reach you directly on WhatsApp.
+            </p>
+            <div class="pt-2">
+              <button onclick="openRegisterModal()" class="btn-mint px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-mint-glow inline-flex items-center gap-2">
+                <span>Create Your Store</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+          <div class="hidden sm:block absolute right-8 top-8 text-right text-xs font-medium text-glacier-300/80 leading-relaxed">
+            Build<br/>Connect<br/>Grow
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 rounded-3xl bg-glacier-50 border border-glacier-200/80 p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="space-y-3">
+            <span class="text-4xl font-extrabold text-abyss-800 leading-none">“</span>
+            <p class="text-sm text-slatex-900 font-medium leading-relaxed">
+              Connecting a WhatsApp business number makes campus deals effortless—buyers see your work and message you in one tap.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-glacier-200/70">
+            <span class="text-xs font-semibold text-slatex-600">— UNZA Student Hub</span>
+            <button onclick="navigateTo('directory')" class="w-8 h-8 rounded-full border border-slatex-300 bg-white text-abyss-900 flex items-center justify-center text-xs hover:bg-glacier-100">
+              →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom 4-Column Metric Bar (Matches 1,200+ / 4.9/5 / $750M+ / 15+ row) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 py-6 border-t border-slatex-200">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-glacier-50 border border-glacier-200 text-abyss-800 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5"/></svg>
+          </div>
+          <div>
+            <span id="stat-stores-count" class="text-xl sm:text-2xl font-bold text-slatex-900 block leading-none">0</span>
+            <span class="text-xs text-slatex-500 mt-1 block">Registered Stores</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-glacier-50 border border-glacier-200 text-abyss-800 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          </div>
+          <div>
+            <span id="stat-listings-count" class="text-xl sm:text-2xl font-bold text-slatex-900 block leading-none">0</span>
+            <span class="text-xs text-slatex-500 mt-1 block">Active Listings</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-glacier-50 border border-glacier-200 text-abyss-800 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+          </div>
+          <div>
+            <span class="text-xl sm:text-2xl font-bold text-slatex-900 block leading-none">1-Tap</span>
+            <span class="text-xs text-slatex-500 mt-1 block">WhatsApp Direct</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-glacier-50 border border-glacier-200 text-abyss-800 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <div>
+            <span class="text-xl sm:text-2xl font-bold text-slatex-900 block leading-none">UNZA</span>
+            <span class="text-xs text-slatex-500 mt-1 block">Lusaka Campus</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== VIEW 2: STUDENT BUSINESS DIRECTORY ==================== -->
+  <section id="view-directory" class="hidden flex-1 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8 w-full min-w-0">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-slatex-200">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-slatex-500">STUDENT ENTREPRENEURS</span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-slatex-900 mt-1">Campus Business Directory</h2>
+        <p class="text-sm text-slatex-600 mt-1">Browse student-run storefronts, portfolios, and connected WhatsApp numbers.</p>
+      </div>
+      <button onclick="openRegisterModal()" class="btn-abyss px-5 py-3 rounded-full text-xs font-semibold self-start sm:self-auto">
+        + List Your Business
+      </button>
+    </div>
+
+    <div id="businesses-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 w-full"></div>
+  </section>
+
+  <!-- ==================== VIEW 3: MY BUSINESS DASHBOARD ==================== -->
+  <section id="view-dashboard" class="hidden flex-1 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8 w-full min-w-0">
+    <div id="dashboard-content" class="w-full min-w-0"></div>
+  </section>
+
+  <!-- ==================== FOOTER (CLEAN EDITORIAL FOOTER) ==================== -->
+  <footer class="border-t border-slatex-200 bg-white py-10 mt-auto w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-6 h-6" viewBox="0 0 28 24" fill="none">
+            <path d="M12 2L2 22H16L12 2Z" fill="#071B24" />
+            <path d="M17 9L11 22H26L17 9Z" fill="#49B5AC" />
+          </svg>
+          <div>
+            <span class="font-bold text-slatex-900 text-base block leading-none">UNZA Exchange</span>
+            <span class="text-[9px] font-semibold uppercase tracking-[0.18em] text-slatex-500 block mt-0.5">Student Business Hub</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 text-xs font-medium text-slatex-600">
+          <button onclick="navigateTo('marketplace')" class="hover:text-abyss-900">Explore</button>
+          <button onclick="navigateTo('directory')" class="hover:text-abyss-900">Businesses</button>
+          <button onclick="navigateTo('dashboard')" class="hover:text-abyss-900">My Business</button>
+          <button onclick="openRegisterModal()" class="hover:text-abyss-900">Create Store</button>
+        </div>
+
+        <p class="text-[11px] font-semibold uppercase tracking-[0.15em] text-slatex-500">
+          Created by QUANTUM technologies • Lusaka
+        </p>
+      </div>
+
+      <div class="pt-6 border-t border-slatex-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slatex-400">
+        <span>© 2026 UNZA Exchange • Created by QUANTUM technologies.</span>
+        <span>Direct Campus Connections via WhatsApp</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: BUSINESS PUBLIC PROFILE & PORTFOLIO ==================== -->
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden bg-abyss-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white border border-slatex-200 rounded-3xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-hero-glass p-5 sm:p-8 relative my-auto">
+      <button onclick="closeModal('profile-modal')" aria-label="Close modal" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-full bg-glacier-50 border border-glacier-200 flex items-center justify-center text-slatex-600 hover:bg-glacier-100">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="profile-modal-body" class="space-y-6"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: REGISTER STUDENT BUSINESS ==================== -->
+  <div id="register-modal" class="fixed inset-0 z-50 hidden bg-abyss-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white border border-slatex-200 rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-hero-glass p-5 sm:p-8 relative my-auto">
+      <button onclick="closeModal('register-modal')" aria-label="Close modal" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-full bg-glacier-50 border border-glacier-200 flex items-center justify-center text-slatex-600">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div class="space-y-1 mb-6 pr-8">
+        <span class="text-[11px] font-bold text-glacier-500 uppercase tracking-[0.18em]">Launch Your Store</span>
+        <h3 class="text-xl sm:text-2xl font-bold text-slatex-900">Register Student Business</h3>
+        <p class="text-xs text-slatex-500">Create your storefront and connect your WhatsApp number so buyers can reach you directly.</p>
+      </div>
+      <form id="register-business-form" onsubmit="handleRegisterBusiness(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Business / Brand Name *</label>
+          <input required type="text" id="reg-biz-name" placeholder="Enter your business name" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Student Owner Name *</label>
+            <input required type="text" id="reg-owner-name" placeholder="Your full name" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Primary Category *</label>
+            <select id="reg-category" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none">
+              <option value="Electronics">Electronics &amp; Gadgets</option>
+              <option value="Books & Study">Books &amp; Study Notes</option>
+              <option value="Tutoring">Academic Tutoring</option>
+              <option value="Design & Tech">Design, Coding &amp; Media</option>
+              <option value="Fashion & Lifestyle">Fashion &amp; Dorm Essentials</option>
+              <option value="Food & Snacks">Campus Snacks &amp; Catering</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Campus Phone Number *</label>
+            <input required type="tel" id="reg-phone" placeholder="+260 97X XXX XXX" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-whatsapp-600 mb-1.5">WhatsApp Business Number *</label>
+            <input required type="tel" id="reg-whatsapp" placeholder="+260 97X XXX XXX" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-whatsapp-500/40 focus:border-whatsapp-600 focus:outline-none" />
+          </div>
+        </div>
+        <p class="text-[11px] text-slatex-500 -mt-2">Buyers will use this WhatsApp number to inquire, negotiate, and arrange payment &amp; delivery with you.</p>
+        <div>
+          <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Campus Location / Hostel</label>
+          <input type="text" id="reg-location" placeholder="Campus location or hostel" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Business Description *</label>
+          <textarea required rows="3" id="reg-desc" placeholder="Describe what your business offers..." class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none"></textarea>
+        </div>
+        <button type="submit" id="reg-submit-btn" class="w-full btn-abyss py-3.5 rounded-full text-sm font-semibold mt-2">
+          Create Business Profile
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD PRODUCT / SERVICE / PORTFOLIO ==================== -->
+  <div id="listing-modal" class="fixed inset-0 z-50 hidden bg-abyss-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white border border-slatex-200 rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-hero-glass p-5 sm:p-8 relative my-auto">
+      <button onclick="closeModal('listing-modal')" aria-label="Close modal" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-full bg-glacier-50 border border-glacier-200 flex items-center justify-center text-slatex-600">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div class="space-y-1 mb-5 pr-8">
+        <span id="listing-modal-tag" class="text-[11px] font-bold text-glacier-500 uppercase tracking-[0.18em]">New Listing</span>
+        <h3 id="listing-modal-title" class="text-xl sm:text-2xl font-bold text-slatex-900">Post to Marketplace</h3>
+      </div>
+
+      <div class="flex gap-1.5 p-1 bg-glacier-50 border border-glacier-200 rounded-full mb-5">
+        <button type="button" onclick="setListingFormMode('product')" id="tab-mode-product" class="flex-1 py-2 px-2 rounded-full text-xs font-semibold bg-abyss-900 text-white shadow-sm truncate">
+          Product
+        </button>
+        <button type="button" onclick="setListingFormMode('service')" id="tab-mode-service" class="flex-1 py-2 px-2 rounded-full text-xs font-semibold text-slatex-600 truncate">
+          Service
+        </button>
+        <button type="button" onclick="setListingFormMode('portfolio')" id="tab-mode-portfolio" class="flex-1 py-2 px-2 rounded-full text-xs font-semibold text-slatex-600 truncate">
+          Portfolio
+        </button>
+      </div>
+
+      <form id="create-listing-form" onsubmit="handleCreateListing(event)" class="space-y-4">
+        <input type="hidden" id="listing-mode" value="product" />
+        <div>
+          <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Title *</label>
+          <input required type="text" id="item-title" placeholder="Listing title" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none" />
+        </div>
+
+        <div id="price-condition-row" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Price / Rate (ZMW) *</label>
+            <input type="number" step="0.01" min="1" id="item-price" placeholder="0.00" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none" />
+          </div>
+          <div id="condition-wrap">
+            <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Condition / Delivery</label>
+            <input type="text" id="item-meta" placeholder="Condition or delivery note" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none" />
+          </div>
+        </div>
+
+        <div id="category-wrap">
+          <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Category</label>
+          <select id="item-category" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none">
+            <option value="Electronics">Electronics &amp; Gadgets</option>
+            <option value="Books & Study">Books &amp; Study Notes</option>
+            <option value="Tutoring">Academic Tutoring</option>
+            <option value="Design & Tech">Design, Coding &amp; Media</option>
+            <option value="Fashion & Lifestyle">Fashion &amp; Dorm Essentials</option>
+            <option value="Food & Snacks">Campus Snacks &amp; Catering</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Description *</label>
+          <textarea required rows="3" id="item-desc" placeholder="Share details, availability, or project highlights..." class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Image URL (Optional)</label>
+          <input type="url" id="item-image" placeholder="https://..." class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none" />
+        </div>
+
+        <button type="submit" id="listing-submit-btn" class="w-full btn-abyss py-3.5 rounded-full text-sm font-semibold mt-2">
+          Publish Now
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC (API-BACKED) ==================== -->
+  <script>
+    const MY_BIZ_KEY = 'unza_my_business_id';
+    const APP_CREATOR = 'QUANTUM technologies';
+    const appState = {
+      myBusinessId: Number(localStorage.getItem(MY_BIZ_KEY)) || null,
+      businesses: [],
+      listings: [],
+      myBusinessDetail: null,
+      loading: true
+    };
+
+    let currentTypeFilter = 'all';
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function buildWhatsAppLink(rawNumber, messageText) {
+      const digits = (rawNumber || '').replace(/\D/g, '');
+      const normalized = digits.startsWith('0') ? '260' + digits.slice(1) : digits;
+      return `https://wa.me/${normalized}?text=${encodeURIComponent(messageText)}`;
+    }
+
+    async function apiRequest(url, options = {}) {
+      const response = await fetch(url, {
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        ...options
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.detail || `Request failed (${response.status})`);
+      }
+      return data;
+    }
+
+    async function syncAllData() {
+      appState.loading = true;
+      try {
+        const [businesses, products, services] = await Promise.all([
+          apiRequest('/api/businesses'),
+          apiRequest('/api/products'),
+          apiRequest('/api/services')
+        ]);
+
+        appState.businesses = businesses;
+
+        const mappedProducts = products.map(p => ({
+          id: p.id,
+          businessId: p.business_id,
+          businessName: p.business_name,
+          whatsappNumber: p.whatsapp_number,
+          type: 'product',
+          title: p.title,
+          price: p.price_zmw,
+          meta: p.condition,
+          category: p.category,
+          description: p.description || '',
+          image: p.image_url || ''
+        }));
+
+        const mappedServices = services.map(s => ({
+          id: s.id,
+          businessId: s.business_id,
+          businessName: s.business_name,
+          whatsappNumber: s.whatsapp_number,
+          type: 'service',
+          title: s.title,
+          price: s.rate_zmw,
+          meta: s.delivery_time,
+          category: s.category || 'Tutoring',
+          description: s.description || '',
+          image: s.image_url || ''
+        }));
+
+        appState.listings = [...mappedProducts, ...mappedServices];
+
+        if (appState.myBusinessId) {
+          const exists = appState.businesses.some(b => b.id === appState.myBusinessId);
+          if (exists) {
+            appState.myBusinessDetail = await apiRequest(`/api/businesses/${appState.myBusinessId}`);
+          } else {
+            appState.myBusinessId = null;
+            appState.myBusinessDetail = null;
+            localStorage.removeItem(MY_BIZ_KEY);
+          }
+        }
+      } catch (err) {
+        showToast(err.message || 'Could not reach server.', 'error');
+      } finally {
+        appState.loading = false;
+        renderMarketplace();
+        renderBusinesses();
+        renderDashboard();
+      }
+    }
+
+    // ---------- NAVIGATION ----------
+    function navigateTo(viewName) {
+      ['marketplace', 'directory', 'dashboard'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
+        const deskBtn = document.getElementById(`nav-${v}`);
+        const mobBtn = document.getElementById(`mob-nav-${v}`);
+        if (deskBtn) {
+          deskBtn.className = 'nav-tab py-2 text-sm font-medium text-slate-300 hover:text-white border-b-2 border-transparent transition-all';
+        }
+        if (mobBtn) {
+          mobBtn.className = 'mob-tab flex-1 min-w-0 py-2 px-1 rounded-full text-[11px] font-medium text-slate-300 text-center truncate';
+        }
+      });
+
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+      const activeDesk = document.getElementById(`nav-${viewName}`);
+      const activeMob = document.getElementById(`mob-nav-${viewName}`);
+      if (activeDesk) {
+        activeDesk.className = 'nav-tab py-2 text-sm font-medium text-white border-b-2 border-glacier-300 transition-all';
+      }
+      if (activeMob) {
+        activeMob.className = 'mob-tab flex-1 min-w-0 py-2 px-1 rounded-full text-[11px] font-semibold bg-glacier-300 text-abyss-950 text-center truncate';
+      }
+
+      if (viewName === 'marketplace') renderMarketplace();
+      if (viewName === 'directory') renderBusinesses();
+      if (viewName === 'dashboard') renderDashboard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function focusMarketplaceSearch() {
+      navigateTo('marketplace');
+      setTimeout(() => {
+        const input = document.getElementById('search-input');
+        if (input) input.focus();
+      }, 100);
+    }
+
+    // ---------- FILTER & RENDER MARKETPLACE ----------
+    function setTypeFilter(type) {
+      currentTypeFilter = type;
+      ['all', 'product', 'service'].forEach(t => {
+        const btn = document.getElementById(`filter-type-${t}`);
+        btn.className = t === type
+          ? 'type-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-abyss-900 text-white transition-all'
+          : 'type-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white text-slatex-600 border border-slatex-200 hover:bg-glacier-100 transition-all';
+      });
+      renderMarketplace();
+    }
+
+    function quickSelectCategory(categoryName) {
+      const catSelect = document.getElementById('category-filter');
+      catSelect.value = categoryName;
+      renderMarketplace();
+      document.getElementById('marketplace-grid').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function resetFilters() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('category-filter').value = 'All';
+      setTypeFilter('all');
+    }
+
+    function renderMarketplace() {
+      const grid = document.getElementById('marketplace-grid');
+      const query = document.getElementById('search-input').value.toLowerCase().trim();
+      const cat = document.getElementById('category-filter').value;
+      const bizCount = appState.businesses.length;
+      const listCount = appState.listings.length;
+
+      document.getElementById('hero-biz-count').textContent = `${bizCount} Active`;
+      document.getElementById('hero-total-listings').textContent = `${listCount} ${listCount === 1 ? 'Listing' : 'Listings'}`;
+      document.getElementById('stat-stores-count').textContent = String(bizCount);
+      document.getElementById('stat-listings-count').textContent = String(listCount);
+
+      if (appState.loading) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-glacier-50 border border-glacier-200 rounded-3xl p-10 text-center">
+            <p class="text-sm font-medium text-slatex-600">Loading campus marketplace...</p>
+          </div>`;
+        return;
+      }
+
+      const filtered = appState.listings.filter(item => {
+        const matchesType = currentTypeFilter === 'all' || item.type === currentTypeFilter;
+        const matchesCat = cat === 'All' || item.category === cat;
+        const matchesSearch = !query ||
+          item.title.toLowerCase().includes(query) ||
+          item.description.toLowerCase().includes(query) ||
+          (item.businessName && item.businessName.toLowerCase().includes(query));
+        return matchesType && matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-glacier-50 border border-glacier-200 rounded-3xl p-10 text-center space-y-3">
+            <p class="text-lg font-bold text-slatex-900">No listings found</p>
+            <p class="text-sm text-slatex-600">Create a student store and publish your first product or service.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const biz = appState.businesses.find(b => b.id === item.businessId);
+        const bizName = item.businessName || (biz && biz.business_name) || 'Student Seller';
+        const waNumber = item.whatsappNumber || (biz && (biz.whatsapp_number || biz.phone_number)) || '';
+        const badgeColor = item.type === 'product'
+          ? 'bg-abyss-900 text-glacier-300'
+          : 'bg-glacier-300 text-abyss-950';
+        const fallbackImg = 'https://placehold.co/600x400/071B24/9FE2DC?text=UNZA+Exchange';
+        const waUrl = buildWhatsAppLink(
+          waNumber,
+          `Hi ${bizName}, I saw "${item.title}" (ZMW ${Number(item.price).toLocaleString()}) on UNZA Exchange and would like to inquire.`
+        );
+
+        return `
+          <article class="tactile-card bg-white border border-slatex-200 rounded-3xl overflow-hidden shadow-card-soft flex flex-col justify-between min-w-0">
+            <div>
+              <div class="relative h-48 bg-abyss-900 overflow-hidden">
+                <img src="${escapeHtml(item.image || fallbackImg)}" onerror="this.src='${fallbackImg}'" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover" />
+                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide ${badgeColor}">
+                  ${escapeHtml(item.type)}
+                </span>
+                <span class="absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full text-xs font-medium bg-abyss-950/85 text-white backdrop-blur-sm">
+                  ${escapeHtml(item.category)}
+                </span>
+              </div>
+
+              <div class="p-5 sm:p-6 space-y-3">
+                <div class="flex items-center justify-between gap-2 min-w-0">
+                  <button onclick="openBusinessProfile(${item.businessId})" class="inline-flex items-center gap-1.5 text-xs font-semibold text-abyss-800 hover:underline text-left min-w-0">
+                    <span class="truncate">${escapeHtml(bizName)}</span>
+                  </button>
+                  <span class="text-[11px] font-medium text-slatex-500 shrink-0">${escapeHtml(item.meta || 'Available')}</span>
+                </div>
+
+                <h3 class="text-base sm:text-lg font-bold text-slatex-900 leading-snug line-clamp-2">
+                  ${escapeHtml(item.title)}
+                </h3>
+
+                <p class="text-xs text-slatex-600 leading-relaxed line-clamp-2">
+                  ${escapeHtml(item.description)}
+                </p>
+              </div>
+            </div>
+
+            <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-slatex-100 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <span class="text-[11px] font-medium text-slatex-500 block">${item.type === 'service' ? 'Starting Rate' : 'Price'}</span>
+                <span class="text-lg sm:text-xl font-bold text-slatex-900 truncate block">ZMW ${Number(item.price).toLocaleString()}</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="openBusinessProfile(${item.businessId})" class="px-3.5 py-2.5 rounded-full text-xs font-semibold bg-glacier-50 text-abyss-900 border border-glacier-200 hover:bg-glacier-100 transition-colors">
+                  Store
+                </button>
+                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full text-xs font-semibold bg-whatsapp-600 hover:bg-whatsapp-500 text-white shadow-sm flex items-center gap-1.5 transition-colors">
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ---------- RENDER BUSINESS DIRECTORY ----------
+    function renderBusinesses() {
+      const grid = document.getElementById('businesses-grid');
+      if (appState.businesses.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-glacier-50 border border-glacier-200 rounded-3xl p-10 text-center space-y-3">
+            <p class="text-lg font-bold text-slatex-900">No businesses registered yet</p>
+            <p class="text-sm text-slatex-600">Click "Create Store" to register a student business and connect a WhatsApp number.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = appState.businesses.map(biz => {
+        const activeCount = (biz.products_count || 0) + (biz.services_count || 0);
+        const waNumber = biz.whatsapp_number || biz.phone_number;
+        const waUrl = buildWhatsAppLink(
+          waNumber,
+          `Hi ${biz.business_name}, I found your business on UNZA Exchange and would like to connect.`
+        );
+        return `
+          <div class="tactile-card bg-glacier-50 border border-glacier-200/80 rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-5 min-w-0">
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-abyss-900 text-glacier-300 flex items-center justify-center font-bold text-lg sm:text-xl shrink-0">
+                    ${escapeHtml(biz.business_name.charAt(0))}
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="text-base sm:text-lg font-bold text-slatex-900 truncate">${escapeHtml(biz.business_name)}</h3>
+                    <p class="text-xs font-medium text-slatex-600 truncate">Owner: ${escapeHtml(biz.owner_name)} • ${escapeHtml(biz.location || 'UNZA Main Campus')}</p>
+                  </div>
+                </div>
+                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white text-abyss-900 border border-glacier-200 shrink-0">
+                  ${escapeHtml(biz.category)}
+                </span>
+              </div>
+
+              <p class="text-sm text-slatex-600 leading-relaxed">
+                ${escapeHtml(biz.description || '')}
+              </p>
+
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-whatsapp-600 border border-whatsapp-500/25 font-semibold">
+                  WhatsApp: ${escapeHtml(waNumber)}
+                </span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-glacier-200 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3 text-xs font-medium text-slatex-600">
+                <span>${activeCount} Active Listings</span>
+                <span>•</span>
+                <span>${biz.portfolio_count || 0} Portfolio</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full text-xs font-semibold bg-whatsapp-600 hover:bg-whatsapp-500 text-white transition-colors">
+                  WhatsApp
+                </a>
+                <button onclick="openBusinessProfile(${biz.id})" class="btn-abyss px-4 py-2.5 rounded-full text-xs font-semibold">
+                  View Profile →
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ---------- BUSINESS PUBLIC PROFILE MODAL ----------
+    async function openBusinessProfile(businessId) {
+      document.getElementById('profile-modal-body').innerHTML = `
+        <div class="py-12 text-center text-sm text-slatex-500">Loading store profile...</div>
+      `;
+      openModal('profile-modal');
+
+      try {
+        const biz = await apiRequest(`/api/businesses/${businessId}`);
+        const fallbackImg = 'https://placehold.co/600x400/071B24/9FE2DC?text=Portfolio+Work';
+        const waNumber = biz.whatsapp_number || biz.phone_number;
+        const waProfileUrl = buildWhatsAppLink(
+          waNumber,
+          `Hi ${biz.business_name}, I'm reaching out from your UNZA Exchange store profile.`
+        );
+
+        const combinedOfferings = [
+          ...(biz.products || []).map(p => ({
+            type: 'product',
+            title: p.title,
+            price: p.price_zmw,
+            meta: p.condition
+          })),
+          ...(biz.services || []).map(s => ({
+            type: 'service',
+            title: s.title,
+            price: s.rate_zmw,
+            meta: s.delivery_time
+          }))
+        ];
+
+        document.getElementById('profile-modal-body').innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slatex-200 pr-8">
+            <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-abyss-900 text-glacier-300 flex items-center justify-center font-bold text-xl sm:text-2xl shrink-0">
+                ${escapeHtml(biz.business_name.charAt(0))}
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-xl sm:text-2xl font-bold text-slatex-900 break-words">${escapeHtml(biz.business_name)}</h3>
+                <p class="text-xs sm:text-sm text-slatex-500 mt-1">Owner: <strong class="text-slatex-900">${escapeHtml(biz.owner_name)}</strong> • ${escapeHtml(biz.location || 'UNZA Main Campus')}</p>
+                <div class="flex flex-wrap items-center gap-2 mt-2">
+                  <span class="text-xs font-semibold text-whatsapp-600">WhatsApp: ${escapeHtml(waNumber)}</span>
+                  <span class="text-xs text-slatex-400">• Call: ${escapeHtml(biz.phone_number)}</span>
+                </div>
+              </div>
+            </div>
+            <a href="${waProfileUrl}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full text-xs font-semibold bg-whatsapp-600 hover:bg-whatsapp-500 text-white shadow-sm flex items-center justify-center gap-2 shrink-0 transition-colors">
+              <span>Chat on WhatsApp</span>
+            </a>
+          </div>
+
+          <p class="text-sm text-slatex-600 leading-relaxed">${escapeHtml(biz.description || '')}</p>
+
+          <div class="space-y-3">
+            <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-slatex-500">Portfolio &amp; Past Work (${(biz.portfolio || []).length})</h4>
+            ${(biz.portfolio || []).length === 0
+              ? `<p class="text-xs text-slatex-500">No portfolio projects added yet.</p>`
+              : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  ${biz.portfolio.map(p => `
+                    <div class="rounded-2xl bg-glacier-50 border border-glacier-200 overflow-hidden">
+                      <img src="${escapeHtml(p.image_url || fallbackImg)}" onerror="this.src='${fallbackImg}'" alt="${escapeHtml(p.title)}" class="w-full h-36 object-cover" />
+                      <div class="p-4">
+                        <h5 class="font-bold text-sm text-slatex-900">${escapeHtml(p.title)}</h5>
+                        <p class="text-xs text-slatex-600 mt-1">${escapeHtml(p.description)}</p>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>`
+            }
+          </div>
+
+          <div class="space-y-3">
+            <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-slatex-500">Products &amp; Services (${combinedOfferings.length})</h4>
+            ${combinedOfferings.length === 0
+              ? `<p class="text-xs text-slatex-500">No active listings for this business yet.</p>`
+              : `<div class="space-y-2.5">
+                  ${combinedOfferings.map(item => {
+                    const itemWaUrl = buildWhatsAppLink(
+                      waNumber,
+                      `Hi ${biz.business_name}, I'd like to order/book "${item.title}" (ZMW ${Number(item.price).toLocaleString()}) listed on UNZA Exchange.`
+                    );
+                    return `
+                    <div class="p-4 rounded-2xl bg-glacier-50 border border-glacier-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div class="min-w-0">
+                        <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${item.type === 'product' ? 'bg-abyss-900 text-glacier-300' : 'bg-glacier-300 text-abyss-950'}">${item.type}</span>
+                        <h5 class="font-bold text-sm text-slatex-900 mt-1">${escapeHtml(item.title)}</h5>
+                        <p class="text-xs text-slatex-600">ZMW ${Number(item.price).toLocaleString()} • ${escapeHtml(item.meta || '')}</p>
+                      </div>
+                      <a href="${itemWaUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full text-xs font-semibold bg-whatsapp-600 hover:bg-whatsapp-500 text-white text-center shrink-0 transition-colors">
+                        Order on WhatsApp
+                      </a>
+                    </div>
+                  `;
+                  }).join('')}
+                </div>`
+            }
+          </div>
+        `;
+      } catch (err) {
+        closeModal('profile-modal');
+        showToast(err.message || 'Unable to load store profile.', 'error');
+      }
+    }
+
+    // ---------- MY BUSINESS DASHBOARD ----------
+    function renderDashboard() {
+      const container = document.getElementById('dashboard-content');
+      const myBiz = appState.myBusinessDetail;
+
+      if (!myBiz) {
+        const switchOptions = appState.businesses.length > 0
+          ? `<div class="pt-4 border-t border-glacier-200 space-y-2">
+              <p class="text-xs text-slatex-600">Already registered a store? Select it to manage:</p>
+              <select onchange="selectMyBusiness(this.value)" class="w-full px-4 py-3 rounded-full bg-white text-xs font-semibold text-slatex-900 border border-glacier-200">
+                <option value="">Choose your registered store...</option>
+                ${appState.businesses.map(b => `<option value="${b.id}">${escapeHtml(b.business_name)}</option>`).join('')}
+              </select>
+            </div>`
+          : '';
+
+        container.innerHTML = `
+          <div class="bg-glacier-50 border border-glacier-200 rounded-3xl p-8 sm:p-10 text-center max-w-xl mx-auto space-y-4">
+            <h2 class="text-2xl font-bold text-slatex-900">Launch Your Student Storefront</h2>
+            <p class="text-sm text-slatex-600">Register your business profile to showcase products, services, portfolio work, and your WhatsApp business contact.</p>
+            <button onclick="openRegisterModal()" class="btn-abyss px-6 py-3.5 rounded-full text-sm font-semibold">Register Business Now</button>
+            ${switchOptions}
+          </div>`;
+        return;
+      }
+
+      const myProducts = (myBiz.products || []).map(p => ({ ...p, type: 'product', price: p.price_zmw }));
+      const myServices = (myBiz.services || []).map(s => ({ ...s, type: 'service', price: s.rate_zmw }));
+      const myListings = [...myProducts, ...myServices];
+      const currentWa = myBiz.whatsapp_number || myBiz.phone_number || '';
+
+      container.innerHTML = `
+        <div class="space-y-8 w-full min-w-0">
+          <div class="novara-hero-surface rounded-3xl p-6 sm:p-8 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2 min-w-0">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-glacier-300 text-xs font-semibold">
+                Active Storefront • ${escapeHtml(myBiz.category)}
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white break-words">${escapeHtml(myBiz.business_name)}</h2>
+              <p class="text-sm text-slate-300">${escapeHtml(myBiz.description || '')}</p>
+              <p class="text-xs font-medium text-slate-300">Owner: ${escapeHtml(myBiz.owner_name)} • WhatsApp: <span class="text-glacier-300 font-semibold">${escapeHtml(currentWa)}</span> • ${escapeHtml(myBiz.location || 'UNZA Main Campus')}</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5 shrink-0">
+              <button onclick="openListingModal('product')" class="btn-mint px-4 sm:px-5 py-3 rounded-full text-xs font-semibold">+ Add Product</button>
+              <button onclick="openListingModal('service')" class="px-4 sm:px-5 py-3 rounded-full text-xs font-semibold bg-white text-abyss-950 hover:bg-glacier-100 transition-colors">+ Add Service</button>
+              <button onclick="openListingModal('portfolio')" class="px-4 sm:px-5 py-3 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/20 hover:bg-white/15 transition-colors">+ Add Portfolio</button>
+            </div>
+          </div>
+
+          <!-- WhatsApp Business Connection Card -->
+          <div class="bg-glacier-50 border border-glacier-200 rounded-3xl p-5 sm:p-6">
+            <form onsubmit="handleUpdateWhatsApp(event)" class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div class="space-y-1 flex-1 min-w-0">
+                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-whatsapp-600">WhatsApp Business Connect</span>
+                <h3 class="text-base sm:text-lg font-bold text-slatex-900">Connected WhatsApp Number for Transactions</h3>
+                <p class="text-xs text-slatex-600">Buyers tapping "WhatsApp" on your products, services, or store profile will message this number directly.</p>
+              </div>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto">
+                <input required type="tel" id="dashboard-whatsapp-input" value="${escapeHtml(currentWa)}" placeholder="+260 97X XXX XXX" class="px-4 py-3 rounded-full bg-white text-sm text-slatex-900 border border-glacier-200 focus:border-whatsapp-600 focus:outline-none" />
+                <button type="submit" class="px-5 py-3 rounded-full text-xs font-semibold bg-whatsapp-600 hover:bg-whatsapp-500 text-white transition-colors whitespace-nowrap">
+                  Save WhatsApp
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Active Store Listings Management -->
+          <div class="space-y-4">
+            <h3 class="text-lg sm:text-xl font-bold text-slatex-900">Your Active Listings (${myListings.length})</h3>
+            ${myListings.length === 0
+              ? `<p class="text-xs text-slatex-500">No products or services listed yet. Use "+ Add Product" or "+ Add Service" above.</p>`
+              : `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  ${myListings.map(item => `
+                    <div class="bg-white border border-slatex-200 rounded-3xl p-5 flex items-center justify-between gap-4 shadow-card-soft min-w-0">
+                      <div class="space-y-1 min-w-0">
+                        <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${item.type === 'product' ? 'bg-abyss-900 text-glacier-300' : 'bg-glacier-300 text-abyss-950'}">${item.type}</span>
+                        <h4 class="font-bold text-sm sm:text-base text-slatex-900 truncate">${escapeHtml(item.title)}</h4>
+                        <p class="text-xs font-medium text-slatex-500">ZMW ${Number(item.price).toLocaleString()} • ${escapeHtml(item.category || '')}</p>
+                      </div>
+                      <button onclick="deleteListing('${item.type}', ${item.id})" class="px-3.5 py-2 rounded-full text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 shrink-0">
+                        Remove
+                      </button>
+                    </div>
+                  `).join('')}
+                </div>`
+            }
+          </div>
+
+          <!-- Portfolio Showcase Management -->
+          <div class="space-y-4">
+            <h3 class="text-lg sm:text-xl font-bold text-slatex-900">Your Portfolio Showcase (${(myBiz.portfolio || []).length})</h3>
+            ${(myBiz.portfolio || []).length === 0
+              ? `<p class="text-xs text-slatex-500">No portfolio projects added yet.</p>`
+              : `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  ${myBiz.portfolio.map(p => `
+                    <div class="bg-glacier-50 border border-glacier-200 rounded-3xl p-5 space-y-2">
+                      <h4 class="font-bold text-sm sm:text-base text-slatex-900">${escapeHtml(p.title)}</h4>
+                      <p class="text-xs text-slatex-600">${escapeHtml(p.description)}</p>
+                    </div>
+                  `).join('')}
+                </div>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    async function selectMyBusiness(businessId) {
+      const id = Number(businessId);
+      if (!id) return;
+      appState.myBusinessId = id;
+      localStorage.setItem(MY_BIZ_KEY, String(id));
+      await syncAllData();
+    }
+
+    async function handleUpdateWhatsApp(e) {
+      e.preventDefault();
+      if (!appState.myBusinessId) return;
+      const newWa = document.getElementById('dashboard-whatsapp-input').value.trim();
+      try {
+        await apiRequest(`/api/businesses/${appState.myBusinessId}/whatsapp`, {
+          method: 'PATCH',
+          body: JSON.stringify({ whatsapp_number: newWa })
+        });
+        showToast('WhatsApp business number updated!', 'success');
+        await syncAllData();
+      } catch (err) {
+        showToast(err.message || 'Failed to update WhatsApp number.', 'error');
+      }
+    }
+
+    // ---------- BUSINESS REGISTRATION & LISTING CREATION ----------
+    function openRegisterModal() {
+      openModal('register-modal');
+    }
+
+    async function handleRegisterBusiness(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('reg-submit-btn');
+      submitBtn.disabled = true;
+
+      const phoneVal = document.getElementById('reg-phone').value.trim();
+      const waVal = document.getElementById('reg-whatsapp').value.trim() || phoneVal;
+      const payload = {
+        business_name: document.getElementById('reg-biz-name').value.trim(),
+        owner_name: document.getElementById('reg-owner-name').value.trim(),
+        category: document.getElementById('reg-category').value,
+        phone_number: phoneVal,
+        whatsapp_number: waVal,
+        location: document.getElementById('reg-location').value.trim() || 'UNZA Main Campus',
+        description: document.getElementById('reg-desc').value.trim()
+      };
+
+      try {
+        const res = await apiRequest('/api/businesses', {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        appState.myBusinessId = res.business_id;
+        localStorage.setItem(MY_BIZ_KEY, String(res.business_id));
+        document.getElementById('register-business-form').reset();
+        closeModal('register-modal');
+        showToast(`Store "${payload.business_name}" is now live!`, 'success');
+        await syncAllData();
+        navigateTo('dashboard');
+      } catch (err) {
+        showToast(err.message || 'Could not register business.', 'error');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    }
+
+    function openListingModal(mode = 'product') {
+      setListingFormMode(mode);
+      openModal('listing-modal');
+    }
+
+    function setListingFormMode(mode) {
+      document.getElementById('listing-mode').value = mode;
+      const priceRow = document.getElementById('price-condition-row');
+      const catWrap = document.getElementById('category-wrap');
+      const priceInput = document.getElementById('item-price');
+      const titleEl = document.getElementById('listing-modal-title');
+
+      ['product', 'service', 'portfolio'].forEach(m => {
+        const tab = document.getElementById(`tab-mode-${m}`);
+        tab.className = m === mode
+          ? 'flex-1 py-2 px-2 rounded-full text-xs font-semibold bg-abyss-900 text-white shadow-sm truncate'
+          : 'flex-1 py-2 px-2 rounded-full text-xs font-semibold text-slatex-600 truncate';
+      });
+
+      if (mode === 'portfolio') {
+        priceRow.classList.add('hidden');
+        catWrap.classList.add('hidden');
+        priceInput.required = false;
+        titleEl.textContent = 'Add Portfolio Case Study';
+      } else {
+        priceRow.classList.remove('hidden');
+        catWrap.classList.remove('hidden');
+        priceInput.required = true;
+        titleEl.textContent = mode === 'product' ? 'List a Product for Sale' : 'Offer a Student Service';
+      }
+    }
+
+    async function handleCreateListing(e) {
+      e.preventDefault();
+      if (!appState.myBusinessId) {
+        showToast('Please register your business first.', 'error');
+        return;
+      }
+
+      const submitBtn = document.getElementById('listing-submit-btn');
+      submitBtn.disabled = true;
+
+      const mode = document.getElementById('listing-mode').value;
+      const title = document.getElementById('item-title').value.trim();
+      const description = document.getElementById('item-desc').value.trim();
+      const imageUrl = document.getElementById('item-image').value.trim() || null;
+
+      try {
+        if (mode === 'portfolio') {
+          await apiRequest(`/api/businesses/${appState.myBusinessId}/portfolio`, {
+            method: 'POST',
+            body: JSON.stringify({
+              title,
+              description,
+              image_url: imageUrl
+            })
+          });
+          showToast('Portfolio project added to your profile!', 'success');
+        } else if (mode === 'product') {
+          await apiRequest(`/api/businesses/${appState.myBusinessId}/products`, {
+            method: 'POST',
+            body: JSON.stringify({
+              title,
+              price_zmw: parseFloat(document.getElementById('item-price').value),
+              condition: document.getElementById('item-meta').value.trim() || 'Available',
+              category: document.getElementById('item-category').value,
+              description,
+              image_url: imageUrl
+            })
+          });
+          showToast('Product published to UNZA Exchange!', 'success');
+        } else {
+          await apiRequest(`/api/businesses/${appState.myBusinessId}/services`, {
+            method: 'POST',
+            body: JSON.stringify({
+              title,
+              rate_zmw: parseFloat(document.getElementById('item-price').value),
+              category: document.getElementById('item-category').value,
+              description,
+              delivery_time: document.getElementById('item-meta').value.trim() || 'On Demand',
+              image_url: imageUrl
+            })
+          });
+          showToast('Service published to UNZA Exchange!', 'success');
+        }
+
+        document.getElementById('create-listing-form').reset();
+        closeModal('listing-modal');
+        await syncAllData();
+      } catch (err) {
+        showToast(err.message || 'Failed to publish listing.', 'error');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    }
+
+    async function deleteListing(type, listingId) {
+      const endpoint = type === 'product'
+        ? `/api/products/${listingId}`
+        : `/api/services/${listingId}`;
+      try {
+        await apiRequest(endpoint, { method: 'DELETE' });
+        showToast('Listing removed.', 'info');
+        await syncAllData();
+      } catch (err) {
+        showToast(err.message || 'Could not remove listing.', 'error');
+      }
+    }
+
+    // ---------- MODAL & TOAST UTILITIES ----------
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-whatsapp-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-abyss-900 text-white border border-glacier-300/30'
+      };
+      const toast = document.createElement('div');
+      toast.className = `${colors[type] || colors.info} px-4 py-3.5 rounded-2xl shadow-hero-glass text-xs font-semibold flex items-center justify-between gap-3 pointer-events-auto transition-all`;
+      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 250);
+      }, 3200);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncAllData();
+    });
+  </script>
+</body>
+</html>
