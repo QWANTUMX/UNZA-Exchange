@@ -66,8 +66,8 @@
 
     html, body {
       width: 100%;
-      max-width: 100vw;
-      overflow-x: hidden;
+      max-width: 100%;
+      overflow-x: clip;
       margin: 0;
       padding: 0;
       font-family: 'Inter', system-ui, sans-serif;
@@ -131,21 +131,22 @@
     button, a, select, input {
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
     }
   </style>
 </head>
-<body class="min-h-screen w-full overflow-x-hidden flex flex-col antialiased bg-white dark:bg-abyss-950 text-slatex-900 dark:text-slate-100 selection:bg-glacier-300 selection:text-abyss-950 transition-colors duration-200">
+<body class="min-h-screen w-full flex flex-col antialiased bg-white dark:bg-abyss-950 text-slatex-900 dark:text-slate-100 selection:bg-glacier-300 selection:text-abyss-950 transition-colors duration-200">
 
   <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 flex flex-col gap-3 sm:max-w-sm pointer-events-none"></div>
 
   <!-- ==================== TOP NAVIGATION BAR ==================== -->
-  <header class="sticky top-0 z-40 w-full bg-abyss-950/95 backdrop-blur-md border-b border-white/10 text-white">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 min-w-0">
+  <header class="sticky top-0 z-50 w-full bg-abyss-950 border-b border-white/10 text-white">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-[4rem] sm:h-20 py-2 sm:py-0 flex items-center justify-between gap-2">
       <!-- Custom SB Hub Circular Arrows Brand Mark -->
-      <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer min-w-0 shrink" onclick="navigateTo('marketplace')">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#1EC5CD] border border-white/25 flex items-center justify-center shrink-0 shadow-md overflow-hidden">
-          <svg class="w-9 h-9 sm:w-10 sm:h-10" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <button type="button" class="flex items-center gap-2 sm:gap-3 cursor-pointer min-w-0 shrink text-left bg-transparent border-0 p-0" onclick="navigateTo('marketplace')">
+        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-[#1EC5CD] border border-white/25 flex items-center justify-center shrink-0 shadow-md overflow-hidden">
+          <svg class="w-8 h-8 sm:w-10 sm:h-10" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect width="120" height="120" rx="22" fill="#1EC5CD"/>
             <!-- Top clockwise white/blue arrow -->
             <path d="M22 46C28 24 49 12 72 16C84 18 94 25 100 35L108 30L103 52L81 47L89 42C84 35 77 30 68 29C52 26 37 35 33 50L22 46Z" fill="#FFFFFF" stroke="#1049D8" stroke-width="4.5" stroke-linejoin="round"/>
@@ -158,51 +159,51 @@
           </svg>
         </div>
         <div class="min-w-0">
-          <span class="font-bold text-base sm:text-xl tracking-tight text-white block leading-none truncate">
+          <span class="font-bold text-sm sm:text-xl tracking-tight text-white block leading-none truncate">
             Student Business (SB)
           </span>
-          <span class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.18em] text-glacier-300/90 block mt-1 truncate">
+          <span class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.16em] text-glacier-300/90 block mt-1 truncate">
             Inter-University Hub
           </span>
         </div>
-      </div>
+      </button>
 
       <!-- Desktop Navigation Links -->
       <nav class="hidden md:flex items-center gap-8">
-        <button onclick="navigateTo('marketplace')" id="nav-marketplace" class="nav-tab py-2 text-sm font-medium text-white border-b-2 border-glacier-300 transition-all">
+        <button type="button" onclick="navigateTo('marketplace')" id="nav-marketplace" class="nav-tab py-2 text-sm font-medium text-white border-b-2 border-glacier-300 transition-all">
           Explore
         </button>
-        <button onclick="navigateTo('directory')" id="nav-directory" class="nav-tab py-2 text-sm font-medium text-slate-300 hover:text-white border-b-2 border-transparent transition-all">
+        <button type="button" onclick="navigateTo('directory')" id="nav-directory" class="nav-tab py-2 text-sm font-medium text-slate-300 hover:text-white border-b-2 border-transparent transition-all">
           Businesses
         </button>
-        <button onclick="navigateTo('dashboard')" id="nav-dashboard" class="nav-tab py-2 text-sm font-medium text-slate-300 hover:text-white border-b-2 border-transparent transition-all">
+        <button type="button" onclick="navigateTo('dashboard')" id="nav-dashboard" class="nav-tab py-2 text-sm font-medium text-slate-300 hover:text-white border-b-2 border-transparent transition-all">
           My Business
         </button>
       </nav>
 
       <!-- Header Actions (Search + Light/Dark Toggle + Create Store) -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-        <button onclick="focusMarketplaceSearch()" aria-label="Search campus listings" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full text-slate-200 hover:text-glacier-300 hover:bg-white/5 flex items-center justify-center transition-colors shrink-0">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0 relative z-10">
+        <button type="button" onclick="focusMarketplaceSearch()" aria-label="Search campus listings" class="w-10 h-10 rounded-full text-slate-200 hover:text-glacier-300 hover:bg-white/10 flex items-center justify-center transition-colors shrink-0">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
         </button>
 
         <!-- Light / Dark Theme Toggle Button -->
-        <button onclick="toggleTheme()" id="theme-toggle-btn" aria-label="Toggle light or dark mode" title="Toggle Light / Dark Mode" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full text-slate-200 hover:text-glacier-300 hover:bg-white/10 border border-white/15 flex items-center justify-center transition-colors shrink-0">
+        <button type="button" onclick="toggleTheme()" id="theme-toggle-btn" aria-label="Toggle light or dark mode" title="Toggle Light / Dark Mode" class="w-10 h-10 rounded-full text-slate-200 hover:text-glacier-300 hover:bg-white/10 border border-white/15 flex items-center justify-center transition-colors shrink-0">
           <!-- Sun icon shown in dark mode -->
-          <svg id="theme-icon-sun" class="w-4 h-4 sm:w-5 sm:h-5 hidden text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg id="theme-icon-sun" class="w-4 h-4 sm:w-5 sm:h-5 hidden text-amber-300 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
           </svg>
           <!-- Moon icon shown in light mode -->
-          <svg id="theme-icon-moon" class="w-4 h-4 sm:w-5 sm:h-5 text-glacier-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg id="theme-icon-moon" class="w-4 h-4 sm:w-5 sm:h-5 text-glacier-300 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
           </svg>
         </button>
 
-        <button onclick="openRegisterModal()" class="btn-mint px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-mint-glow flex items-center gap-1.5 whitespace-nowrap">
+        <button type="button" onclick="openRegisterModal()" class="btn-mint min-h-[40px] px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-mint-glow flex items-center gap-1.5 whitespace-nowrap">
           <span>Create Store</span>
-          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
           </svg>
         </button>
@@ -210,14 +211,14 @@
     </div>
 
     <!-- Mobile Navigation Bar -->
-    <div class="flex md:hidden border-t border-white/10 bg-abyss-950 px-2 py-1.5 gap-1 w-full">
-      <button onclick="navigateTo('marketplace')" id="mob-nav-marketplace" class="mob-tab flex-1 min-w-0 py-2 px-1 rounded-full text-[11px] font-semibold bg-glacier-300 text-abyss-950 text-center truncate">
+    <div class="flex md:hidden border-t border-white/10 bg-abyss-950 px-2.5 py-2 gap-1.5 w-full relative z-10">
+      <button type="button" onclick="navigateTo('marketplace')" id="mob-nav-marketplace" class="mob-tab flex-1 min-w-0 min-h-[38px] py-2 px-2 rounded-full text-xs font-semibold bg-glacier-300 text-abyss-950 text-center truncate">
         Explore
       </button>
-      <button onclick="navigateTo('directory')" id="mob-nav-directory" class="mob-tab flex-1 min-w-0 py-2 px-1 rounded-full text-[11px] font-medium text-slate-300 text-center truncate">
+      <button type="button" onclick="navigateTo('directory')" id="mob-nav-directory" class="mob-tab flex-1 min-w-0 min-h-[38px] py-2 px-2 rounded-full text-xs font-medium text-slate-300 text-center truncate">
         Businesses
       </button>
-      <button onclick="navigateTo('dashboard')" id="mob-nav-dashboard" class="mob-tab flex-1 min-w-0 py-2 px-1 rounded-full text-[11px] font-medium text-slate-300 text-center truncate">
+      <button type="button" onclick="navigateTo('dashboard')" id="mob-nav-dashboard" class="mob-tab flex-1 min-w-0 min-h-[38px] py-2 px-2 rounded-full text-xs font-medium text-slate-300 text-center truncate">
         My Business
       </button>
     </div>
