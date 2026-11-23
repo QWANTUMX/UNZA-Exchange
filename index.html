@@ -631,12 +631,26 @@
   </footer>
 
   <!-- ==================== MODAL: BUSINESS PUBLIC PROFILE & GALLERY ==================== -->
-  <div id="profile-modal" class="fixed inset-0 z-50 hidden bg-abyss-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-white dark:bg-abyss-900 border border-slatex-200 dark:border-white/15 rounded-3xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-hero-glass p-5 sm:p-8 relative my-auto">
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden bg-abyss-950/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-abyss-900 border border-slatex-200 dark:border-white/15 rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-hero-glass p-5 sm:p-8 relative my-auto">
       <button onclick="closeModal('profile-modal')" aria-label="Close modal" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-full bg-glacier-50 dark:bg-abyss-800 border border-glacier-200 dark:border-white/15 flex items-center justify-center text-slatex-600 dark:text-slate-200 hover:bg-glacier-100 z-10">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
       <div id="profile-modal-body" class="space-y-6"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: FULL-SCREEN PHOTO LIGHTBOX ==================== -->
+  <div id="lightbox-modal" onclick="closeModal('lightbox-modal')" class="fixed inset-0 z-[60] hidden bg-abyss-950/92 backdrop-blur-md flex flex-col items-center justify-center p-3 sm:p-6">
+    <button onclick="closeModal('lightbox-modal')" aria-label="Close full image" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-colors">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <div onclick="event.stopPropagation()" class="max-w-5xl w-full flex flex-col items-center gap-3">
+      <img id="lightbox-img" src="" alt="Full advertisement preview" class="max-h-[78vh] w-auto max-w-full object-contain rounded-2xl shadow-2xl border border-white/15 bg-abyss-900" />
+      <div class="text-center px-4">
+        <h4 id="lightbox-title" class="text-base sm:text-lg font-bold text-white"></h4>
+        <p id="lightbox-desc" class="text-xs sm:text-sm text-slate-300 mt-0.5"></p>
+      </div>
     </div>
   </div>
 
@@ -854,7 +868,7 @@
     }
 
     // ---------- IMAGE COMPRESSION HELPER FOR GALLERY UPLOADS ----------
-    function compressImageFile(file, maxWidth = 900, quality = 0.78) {
+    function compressImageFile(file, maxWidth = 1400, quality = 0.85) {
       return new Promise((resolve, reject) => {
         if (!file) {
           resolve(null);
@@ -910,12 +924,21 @@
         return;
       }
       try {
-        const dataUrl = await compressImageFile(file, 900, 0.78);
+        const dataUrl = await compressImageFile(file, 1400, 0.85);
         previewImg.src = dataUrl;
         previewBox.classList.remove('hidden');
       } catch (err) {
         showToast(err.message, 'error');
       }
+    }
+
+    function openImageLightbox(imageUrl, title = '', description = '') {
+      if (!imageUrl) return;
+      document.getElementById('lightbox-img').src = imageUrl;
+      document.getElementById('lightbox-title').textContent = title || 'Advertisement Photo';
+      document.getElementById('lightbox-desc').textContent = description || '';
+      openModal('lightbox-modal');
+    }
     }
 
     function escapeHtml(str) {
@@ -1153,13 +1176,16 @@
         return `
           <article class="tactile-card bg-white dark:bg-abyss-900 border border-slatex-200 dark:border-white/10 rounded-3xl overflow-hidden shadow-card-soft flex flex-col justify-between min-w-0">
             <div>
-              <div class="relative h-48 bg-abyss-900 overflow-hidden">
-                <img src="${escapeHtml(item.image || fallbackImg)}" onerror="this.src='${fallbackImg}'" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover" />
+              <div onclick="openImageLightbox('${escapeHtml(item.image || fallbackImg)}', '${escapeHtml(item.title)}', '${escapeHtml(bizName)} • ZMW ${Number(item.price).toLocaleString()}')" class="relative h-64 sm:h-72 bg-abyss-900 overflow-hidden cursor-zoom-in group">
+                <img src="${escapeHtml(item.image || fallbackImg)}" onerror="this.src='${fallbackImg}'" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" />
                 <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide ${badgeColor}">
                   ${escapeHtml(item.type)}
                 </span>
                 <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#1EC5CD] text-abyss-950 shadow-sm">
                   ${escapeHtml(uniName)}
+                </span>
+                <span class="absolute bottom-3.5 left-3.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-abyss-950/80 text-glacier-300 backdrop-blur-sm">
+                  Tap to enlarge
                 </span>
                 <span class="absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full text-xs font-medium bg-abyss-950/85 text-white backdrop-blur-sm">
                   ${escapeHtml(item.category)}
@@ -1230,151 +1256,30 @@
         return `
           <div class="tactile-card bg-glacier-50 dark:bg-abyss-900 border border-glacier-200/80 dark:border-white/10 rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-5 min-w-0">
             <div class="space-y-4">
-              <div class="flex items-start justify-between gap-3">
-                <div class="flex items-center gap-3.5 min-w-0">
-                  ${renderBusinessAvatar(biz, 'w-14 h-14 sm:w-16 sm:h-16 text-lg sm:text-xl')}
-                  <div class="min-w-0">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <h3 class="text-base sm:text-lg font-bold text-slatex-900 dark:text-white truncate">${escapeHtml(biz.business_name)}</h3>
-                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#1EC5CD] text-abyss-950 shrink-0">${escapeHtml(uniName)}</span>
-                    </div>
-                    <p class="text-xs font-medium text-slatex-600 dark:text-slate-400 truncate mt-0.5">Owner: ${escapeHtml(biz.owner_name)} • ${escapeHtml(biz.location || uniName)}</p>
-                  </div>
-                </div>
-                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-abyss-950 text-abyss-900 dark:text-glacier-300 border border-glacier-200 dark:border-white/15 shrink-0">
-                  ${escapeHtml(biz.category)}
-                </span>
-              </div>
-
-              <p class="text-sm text-slatex-600 dark:text-slate-300 leading-relaxed">
-                ${escapeHtml(biz.description || '')}
-              </p>
-
-              <div class="flex flex-wrap items-center gap-2 text-xs">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-abyss-950 text-whatsapp-600 border border-whatsapp-500/25 font-semibold">
-                  WhatsApp: ${escapeHtml(waNumber)}
-                </span>
-              </div>
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-slatex-500 dark:text-glacier-300">Ad Gallery &amp; Past Work (${(biz.portfolio || []).length})</h4>
+              ${(biz.portfolio || []).length > 0 ? `<span class="text-[11px] text-slatex-500 dark:text-slate-400">Tap any photo to view full screen</span>` : ''}
             </div>
-
-            <div class="pt-4 border-t border-glacier-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-3 text-xs font-medium text-slatex-600 dark:text-slate-400">
-                <span>${activeCount} Active Listings</span>
-                <span>•</span>
-                <span>${biz.portfolio_count || 0} Gallery Photos</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full text-xs font-semibold bg-whatsapp-600 hover:bg-whatsapp-500 text-white transition-colors">
-                  WhatsApp
-                </a>
-                <button onclick="openBusinessProfile(${biz.id})" class="btn-abyss dark:bg-glacier-300 dark:text-abyss-950 px-4 py-2.5 rounded-full text-xs font-semibold">
-                  View Profile →
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // ---------- BUSINESS PUBLIC PROFILE MODAL (WITH DIRECT GALLERY PHOTO UPLOAD FOR OWNER) ----------
-    async function openBusinessProfile(businessId) {
-      document.getElementById('profile-modal-body').innerHTML = `
-        <div class="py-12 text-center text-sm text-slatex-500 dark:text-slate-400">Loading store profile...</div>
-      `;
-      openModal('profile-modal');
-
-      try {
-        const biz = await apiRequest(`/api/businesses/${businessId}`);
-        const fallbackImg = 'https://placehold.co/600x400/071B24/9FE2DC?text=Student+Business+Promo';
-        const waNumber = biz.whatsapp_number || biz.phone_number;
-        const uniName = biz.university || 'UNZA';
-        const isOwner = appState.myBusinessId === biz.id;
-        const waProfileUrl = buildWhatsAppLink(
-          waNumber,
-          `Hi ${biz.business_name}, I'm reaching out from your Student Business (SB Hub) store profile.`
-        );
-
-        const combinedOfferings = [
-          ...(biz.products || []).map(p => ({
-            type: 'product',
-            title: p.title,
-            price: p.price_zmw,
-            meta: p.condition,
-            image_url: p.image_url
-          })),
-          ...(biz.services || []).map(s => ({
-            type: 'service',
-            title: s.title,
-            price: s.rate_zmw,
-            meta: s.delivery_time,
-            image_url: s.image_url
-          }))
-        ];
-
-        const ownerQuickUploadHtml = isOwner
-          ? `
-            <div class="p-4 sm:p-5 rounded-2xl bg-glacier-50 dark:bg-abyss-950 border border-glacier-300/60 dark:border-glacier-300/30 space-y-3">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                  <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-abyss-800 dark:text-glacier-300">Store Owner Tools</span>
-                  <h4 class="text-sm font-bold text-slatex-900 dark:text-white">Advertise Faster: Upload Photos from Gallery / Files</h4>
-                </div>
-                <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold bg-abyss-900 dark:bg-glacier-300 text-white dark:text-abyss-950 cursor-pointer hover:opacity-90 shrink-0">
-                  <span>Change Store Thumbnail</span>
-                  <input type="file" accept="image/*" class="hidden" onchange="handleQuickThumbnailUpload(event, ${biz.id})" />
-                </label>
-              </div>
-              <form onsubmit="handleQuickProfilePhotoUpload(event, ${biz.id})" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
-                <input required type="text" id="quick-ad-title" placeholder="Caption (e.g., Fresh Stock Available)" class="sm:col-span-5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-abyss-900 text-xs text-slatex-900 dark:text-white border border-glacier-200 dark:border-white/15 focus:outline-none" />
-                <input required type="file" id="quick-ad-file" accept="image/*" class="sm:col-span-4 text-xs text-slatex-600 dark:text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-glacier-200 file:text-abyss-950 cursor-pointer" />
-                <button type="submit" id="quick-ad-btn" class="sm:col-span-3 px-4 py-2.5 rounded-full text-xs font-semibold bg-whatsapp-600 hover:bg-whatsapp-500 text-white transition-colors">
-                  Post Photo
-                </button>
-              </form>
-            </div>
-          `
-          : '';
-
-        document.getElementById('profile-modal-body').innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slatex-200 dark:border-white/10 pr-8">
-            <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
-              ${renderBusinessAvatar(biz, 'w-16 h-16 sm:w-20 sm:h-20 text-xl sm:text-2xl')}
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-xl sm:text-2xl font-bold text-slatex-900 dark:text-white break-words">${escapeHtml(biz.business_name)}</h3>
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#1EC5CD] text-abyss-950">${escapeHtml(uniName)}</span>
-                </div>
-                <p class="text-xs sm:text-sm text-slatex-500 dark:text-slate-400 mt-1">Owner: <strong class="text-slatex-900 dark:text-white">${escapeHtml(biz.owner_name)}</strong> • ${escapeHtml(biz.location || uniName)}</p>
-                <div class="flex flex-wrap items-center gap-2 mt-2">
-                  <span class="text-xs font-semibold text-whatsapp-600">WhatsApp: ${escapeHtml(waNumber)}</span>
-                  <span class="text-xs text-slatex-400">• Call: ${escapeHtml(biz.phone_number)}</span>
-                </div>
-              </div>
-            </div>
-            <a href="${waProfileUrl}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full text-xs font-semibold bg-whatsapp-600 hover:bg-whatsapp-500 text-white shadow-sm flex items-center justify-center gap-2 shrink-0 transition-colors">
-              <span>Chat on WhatsApp</span>
-            </a>
-          </div>
-
-          <p class="text-sm text-slatex-600 dark:text-slate-300 leading-relaxed">${escapeHtml(biz.description || '')}</p>
-
-          ${ownerQuickUploadHtml}
-
-          <div class="space-y-3">
-            <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-slatex-500 dark:text-glacier-300">Ad Gallery &amp; Past Work (${(biz.portfolio || []).length})</h4>
             ${(biz.portfolio || []).length === 0
               ? `<p class="text-xs text-slatex-500 dark:text-slate-400">No gallery photos uploaded yet.</p>`
-              : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  ${biz.portfolio.map(p => `
-                    <div class="rounded-2xl bg-glacier-50 dark:bg-abyss-950 border border-glacier-200 dark:border-white/10 overflow-hidden">
-                      <img src="${escapeHtml(p.image_url || fallbackImg)}" onerror="this.src='${fallbackImg}'" alt="${escapeHtml(p.title)}" class="w-full h-44 object-cover" />
-                      <div class="p-4">
-                        <h5 class="font-bold text-sm text-slatex-900 dark:text-white">${escapeHtml(p.title)}</h5>
-                        <p class="text-xs text-slatex-600 dark:text-slate-400 mt-1">${escapeHtml(p.description)}</p>
+              : `<div class="grid grid-cols-1 gap-5">
+                  ${biz.portfolio.map(p => {
+                    const imgSrc = escapeHtml(p.image_url || fallbackImg);
+                    return `
+                    <div class="rounded-3xl bg-glacier-50 dark:bg-abyss-950 border border-glacier-200 dark:border-white/10 overflow-hidden shadow-card-soft">
+                      <div onclick="openImageLightbox('${imgSrc}', '${escapeHtml(p.title)}', '${escapeHtml(p.description)}')" class="relative bg-abyss-950 cursor-zoom-in group overflow-hidden">
+                        <img src="${imgSrc}" onerror="this.src='${fallbackImg}'" alt="${escapeHtml(p.title)}" class="w-full max-h-[28rem] sm:max-h-[34rem] object-contain mx-auto group-hover:scale-[1.01] transition-transform duration-300" />
+                        <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full text-[11px] font-semibold bg-abyss-950/85 text-glacier-300 border border-white/15 backdrop-blur-sm">
+                          View Full Size
+                        </span>
+                      </div>
+                      <div class="p-4 sm:p-5">
+                        <h5 class="font-bold text-base sm:text-lg text-slatex-900 dark:text-white">${escapeHtml(p.title)}</h5>
+                        <p class="text-xs sm:text-sm text-slatex-600 dark:text-slate-400 mt-1">${escapeHtml(p.description)}</p>
                       </div>
                     </div>
-                  `).join('')}
+                  `;
+                  }).join('')}
                 </div>`
             }
           </div>
@@ -1383,25 +1288,31 @@
             <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-slatex-500 dark:text-glacier-300">Products &amp; Services (${combinedOfferings.length})</h4>
             ${combinedOfferings.length === 0
               ? `<p class="text-xs text-slatex-500 dark:text-slate-400">No active listings for this business yet.</p>`
-              : `<div class="space-y-2.5">
+              : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   ${combinedOfferings.map(item => {
                     const itemWaUrl = buildWhatsAppLink(
                       waNumber,
                       `Hi ${biz.business_name}, I'd like to order/book "${item.title}" (ZMW ${Number(item.price).toLocaleString()}) listed on Student Business (SB Hub).`
                     );
                     return `
-                    <div class="p-4 rounded-2xl bg-glacier-50 dark:bg-abyss-950 border border-glacier-200 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div class="flex items-center gap-3 min-w-0">
-                        ${item.image_url ? `<img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.title)}" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-glacier-200 dark:border-white/10" />` : ''}
-                        <div class="min-w-0">
+                    <div class="rounded-2xl bg-glacier-50 dark:bg-abyss-950 border border-glacier-200 dark:border-white/10 overflow-hidden flex flex-col justify-between">
+                      <div>
+                        ${item.image_url ? `
+                          <div onclick="openImageLightbox('${escapeHtml(item.image_url)}', '${escapeHtml(item.title)}', 'ZMW ${Number(item.price).toLocaleString()} • ${escapeHtml(item.meta || '')}')" class="relative h-52 sm:h-56 bg-abyss-900 cursor-zoom-in overflow-hidden">
+                            <img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-300" />
+                            <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-abyss-950/80 text-glacier-300">Tap to zoom</span>
+                          </div>` : ''}
+                        <div class="p-4">
                           <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${item.type === 'product' ? 'bg-abyss-900 text-glacier-300' : 'bg-glacier-300 text-abyss-950'}">${item.type}</span>
-                          <h5 class="font-bold text-sm text-slatex-900 dark:text-white mt-1 truncate">${escapeHtml(item.title)}</h5>
-                          <p class="text-xs text-slatex-600 dark:text-slate-400">ZMW ${Number(item.price).toLocaleString()} • ${escapeHtml(item.meta || '')}</p>
+                          <h5 class="font-bold text-sm sm:text-base text-slatex-900 dark:text-white mt-1.5">${escapeHtml(item.title)}</h5>
+                          <p class="text-xs sm:text-sm font-semibold text-slatex-700 dark:text-slate-300 mt-0.5">ZMW ${Number(item.price).toLocaleString()} <span class="font-normal text-slatex-500">• ${escapeHtml(item.meta || '')}</span></p>
                         </div>
                       </div>
-                      <a href="${itemWaUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full text-xs font-semibold bg-whatsapp-600 hover:bg-whatsapp-500 text-white text-center shrink-0 transition-colors">
-                        Order on WhatsApp
-                      </a>
+                      <div class="px-4 pb-4">
+                        <a href="${itemWaUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-full text-xs font-semibold bg-whatsapp-600 hover:bg-whatsapp-500 text-white text-center block transition-colors">
+                          Order on WhatsApp
+                        </a>
+                      </div>
                     </div>
                   `;
                   }).join('')}
@@ -1444,7 +1355,7 @@
       }
       btn.disabled = true;
       try {
-        const compressed = await compressImageFile(file, 900, 0.78);
+        const compressed = await compressImageFile(file, 1400, 0.85);
         await apiRequest(`/api/businesses/${businessId}/portfolio`, {
           method: 'POST',
           body: JSON.stringify({
@@ -1582,13 +1493,13 @@
             <h3 class="text-lg sm:text-xl font-bold text-slatex-900 dark:text-white">Your Ad Gallery &amp; Portfolio (${(myBiz.portfolio || []).length})</h3>
             ${(myBiz.portfolio || []).length === 0
               ? `<p class="text-xs text-slatex-500 dark:text-slate-400">No gallery photos uploaded yet. Upload photos from your gallery to advertise your work.</p>`
-              : `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              : `<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                   ${myBiz.portfolio.map(p => `
                     <div class="bg-glacier-50 dark:bg-abyss-900 border border-glacier-200 dark:border-white/10 rounded-3xl overflow-hidden flex flex-col">
-                      ${p.image_url ? `<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.title)}" class="w-full h-40 object-cover" />` : ''}
+                      ${p.image_url ? `<img onclick="openImageLightbox('${escapeHtml(p.image_url)}', '${escapeHtml(p.title)}', '${escapeHtml(p.description)}')" src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.title)}" class="w-full h-64 sm:h-72 object-cover cursor-zoom-in" />` : ''}
                       <div class="p-5 space-y-1">
-                        <h4 class="font-bold text-sm sm:text-base text-slatex-900 dark:text-white">${escapeHtml(p.title)}</h4>
-                        <p class="text-xs text-slatex-600 dark:text-slate-400">${escapeHtml(p.description)}</p>
+                        <h4 class="font-bold text-base text-slatex-900 dark:text-white">${escapeHtml(p.title)}</h4>
+                        <p class="text-xs sm:text-sm text-slatex-600 dark:text-slate-400">${escapeHtml(p.description)}</p>
                       </div>
                     </div>
                   `).join('')}
@@ -1720,7 +1631,7 @@
 
         const fileInput = document.getElementById('item-image-file');
         const selectedFile = fileInput?.files?.[0];
-        const uploadedDataUrl = selectedFile ? await compressImageFile(selectedFile, 900, 0.78) : null;
+        const uploadedDataUrl = selectedFile ? await compressImageFile(selectedFile, 1400, 0.85) : null;
         const urlFieldVal = document.getElementById('item-image').value.trim() || null;
         const finalImage = uploadedDataUrl || urlFieldVal;
 
