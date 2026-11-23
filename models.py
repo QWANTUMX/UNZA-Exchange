@@ -11,11 +11,13 @@ class BusinessProfile(Base):
     id = Column(Integer, primary_key=True, index=True)
     business_name = Column(String(150), unique=True, index=True, nullable=False)
     owner_name = Column(String(100), nullable=False)
+    university = Column(String(100), default="UNZA", nullable=True)
     category = Column(String(50), nullable=False)
     description = Column(Text, nullable=True)
     phone_number = Column(String(25), nullable=False)
     whatsapp_number = Column(String(25), nullable=False)
-    location = Column(String(100), default="UNZA Main Campus", nullable=True)
+    location = Column(String(100), default="Main Campus", nullable=True)
+    thumbnail_url = Column(Text, nullable=True)
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
 
     products = relationship(

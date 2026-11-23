@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>UNZA Exchange | Student Business Hub</title>
+  <title>Student Business | Inter-University Student Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -43,6 +44,10 @@
             whatsapp: {
               500: '#10B981',
               600: '#059669'
+            },
+            sbhub: {
+              cyan: '#1EC5CD',
+              blue: '#1049D8'
             }
           },
           boxShadow: {
@@ -66,15 +71,13 @@
       margin: 0;
       padding: 0;
       font-family: 'Inter', system-ui, sans-serif;
-      background-color: #ffffff;
-      color: #0B1D26;
     }
 
     img, svg, video, canvas, input, select, textarea, button {
       max-width: 100%;
     }
 
-    /* Deep Oceanic & Mountain Hero Atmosphere matching reference */
+    /* Deep Oceanic & Mountain Hero Atmosphere */
     .novara-hero-surface {
       background:
         radial-gradient(circle at 78% 36%, rgba(86, 179, 173, 0.34) 0%, rgba(13, 43, 56, 0.12) 42%, transparent 70%),
@@ -126,33 +129,40 @@
     }
   </style>
 </head>
-<body class="min-h-screen w-full overflow-x-hidden flex flex-col antialiased selection:bg-glacier-300 selection:text-abyss-950">
+<body class="min-h-screen w-full overflow-x-hidden flex flex-col antialiased bg-white dark:bg-abyss-950 text-slatex-900 dark:text-slate-100 selection:bg-glacier-300 selection:text-abyss-950 transition-colors duration-200">
 
   <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 flex flex-col gap-3 sm:max-w-sm pointer-events-none"></div>
 
-  <!-- ==================== TOP NAVIGATION BAR (DEEP ABYSSAL HEADER) ==================== -->
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
   <header class="sticky top-0 z-40 w-full bg-abyss-950/95 backdrop-blur-md border-b border-white/10 text-white">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 min-w-0">
-      <!-- Geometric Triangle Brand Mark -->
+      <!-- Custom SB Hub Circular Arrows Brand Mark -->
       <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer min-w-0 shrink" onclick="navigateTo('marketplace')">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/5 border border-glacier-300/25 flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 28 24" fill="none">
-            <path d="M12 2L2 22H16L12 2Z" fill="#9FE2DC" />
-            <path d="M17 9L11 22H26L17 9Z" fill="#49B5AC" fill-opacity="0.85" />
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#1EC5CD] border border-white/25 flex items-center justify-center shrink-0 shadow-md overflow-hidden">
+          <svg class="w-9 h-9 sm:w-10 sm:h-10" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="120" rx="22" fill="#1EC5CD"/>
+            <!-- Top clockwise white/blue arrow -->
+            <path d="M22 46C28 24 49 12 72 16C84 18 94 25 100 35L108 30L103 52L81 47L89 42C84 35 77 30 68 29C52 26 37 35 33 50L22 46Z" fill="#FFFFFF" stroke="#1049D8" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M35 42C40 29 53 21 67 23" stroke="#1049D8" stroke-width="2" stroke-linecap="round"/>
+            <!-- Bottom clockwise white/blue arrow -->
+            <path d="M98 74C92 96 71 108 48 104C36 102 26 95 20 85L12 90L17 68L39 73L31 78C36 85 43 90 52 91C68 94 83 85 87 70L98 74Z" fill="#FFFFFF" stroke="#1049D8" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M85 78C80 91 67 99 53 97" stroke="#1049D8" stroke-width="2" stroke-linecap="round"/>
+            <!-- Center SB Hub label -->
+            <text x="60" y="65" text-anchor="middle" fill="#051922" font-family="Inter, sans-serif" font-weight="800" font-size="18" letter-spacing="-0.5">SB Hub</text>
           </svg>
         </div>
         <div class="min-w-0">
           <span class="font-bold text-base sm:text-xl tracking-tight text-white block leading-none truncate">
-            UNZA Exchange
+            Student Business (SB)
           </span>
-          <span class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-glacier-300/80 block mt-1 truncate">
-            Campus Commerce
+          <span class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.18em] text-glacier-300/90 block mt-1 truncate">
+            Inter-University Hub
           </span>
         </div>
       </div>
 
-      <!-- Desktop Navigation Links (Underlined Minimal Tabs) -->
+      <!-- Desktop Navigation Links -->
       <nav class="hidden md:flex items-center gap-8">
         <button onclick="navigateTo('marketplace')" id="nav-marketplace" class="nav-tab py-2 text-sm font-medium text-white border-b-2 border-glacier-300 transition-all">
           Explore
@@ -165,11 +175,23 @@
         </button>
       </nav>
 
-      <!-- Header Actions -->
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <!-- Header Actions (Search + Light/Dark Toggle + Create Store) -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <button onclick="focusMarketplaceSearch()" aria-label="Search campus listings" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full text-slate-200 hover:text-glacier-300 hover:bg-white/5 flex items-center justify-center transition-colors shrink-0">
           <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+
+        <!-- Light / Dark Theme Toggle Button -->
+        <button onclick="toggleTheme()" id="theme-toggle-btn" aria-label="Toggle light or dark mode" title="Toggle Light / Dark Mode" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full text-slate-200 hover:text-glacier-300 hover:bg-white/10 border border-white/15 flex items-center justify-center transition-colors shrink-0">
+          <!-- Sun icon shown in dark mode -->
+          <svg id="theme-icon-sun" class="w-4 h-4 sm:w-5 sm:h-5 hidden text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon icon shown in light mode -->
+          <svg id="theme-icon-moon" class="w-4 h-4 sm:w-5 sm:h-5 text-glacier-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
           </svg>
         </button>
 
@@ -196,12 +218,11 @@
     </div>
   </header>
 
-  <!-- ==================== VIEW 1: CAMPUS MARKETPLACE ==================== -->
+  <!-- ==================== VIEW 1: INTER-UNIVERSITY MARKETPLACE ==================== -->
   <div id="view-marketplace" class="w-full min-w-0">
 
     <!-- Full-Bleed Dark Oceanic Hero Section -->
     <section class="novara-hero-surface relative w-full text-white overflow-hidden">
-      <!-- Subtle Mountain Silhouette SVG Backdrop -->
       <svg class="absolute bottom-0 left-0 right-0 w-full h-44 sm:h-64 pointer-events-none opacity-35" viewBox="0 0 1440 320" preserveAspectRatio="none">
         <path fill="#030D12" d="M0,256L180,192L360,245L580,128L790,224L1040,144L1260,218L1440,176L1440,320L0,320Z"></path>
         <path fill="#071B24" fill-opacity="0.7" d="M0,288L240,224L490,272L740,176L980,256L1220,192L1440,240L1440,320L0,320Z"></path>
@@ -212,14 +233,14 @@
           <!-- Left Editorial Headline Column -->
           <div class="lg:col-span-6 space-y-5 sm:space-y-6">
             <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-glacier-300/90">
-              CAMPUS COMMERCE. DIRECT CONNECTIONS.
+              UNZA • UNILUS • NIPA • LMMU • CBU • NRDC • APEX • MULUNGUSHI
             </p>
             <h1 class="text-3xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-white leading-[1.1]">
               Student Ideas.
               <span class="block text-glacier-300">Campus Growth.</span>
             </h1>
             <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-lg">
-              Discover student-run brands, browse campus products and services, and connect directly with sellers on WhatsApp for fast, trusted deals.
+              Discover student-run brands across Zambian universities, browse products and services, and connect directly with student sellers on WhatsApp.
             </p>
             <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
               <button onclick="openRegisterModal()" class="btn-mint px-6 py-3.5 rounded-full text-sm font-semibold shadow-mint-glow inline-flex items-center justify-center gap-2">
@@ -242,17 +263,17 @@
             <div class="glass-panel rounded-3xl p-5 sm:p-7 shadow-hero-glass space-y-5">
               <div class="flex items-start justify-between gap-3">
                 <div>
-                  <span class="text-xs font-medium text-slate-300 block">Live Campus Marketplace</span>
+                  <span class="text-xs font-medium text-slate-300 block">Live Student Business Marketplace</span>
                   <div class="flex items-baseline gap-2.5 mt-1">
                     <span id="hero-total-listings" class="text-2xl sm:text-4xl font-bold text-white tracking-tight">0 Listings</span>
                   </div>
                   <span class="inline-flex items-center gap-1 text-xs font-semibold text-glacier-300 mt-1">
                     <span>↑ Direct WhatsApp Checkout</span>
-                    <span class="text-slate-400 font-normal">• Great East Road</span>
+                    <span class="text-slate-400 font-normal">• 8+ Campuses</span>
                   </span>
                 </div>
-                <span class="px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-200 border border-white/20 bg-white/5 shrink-0">
-                  UNZA Hub
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-abyss-950 bg-[#1EC5CD] shrink-0">
+                  SB Hub
                 </span>
               </div>
 
@@ -274,10 +295,10 @@
                 </div>
                 <div class="glass-subcard rounded-2xl p-3 sm:p-3.5">
                   <svg class="w-4 h-4 text-glacier-300 mb-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
                   </svg>
-                  <span class="text-[10px] sm:text-[11px] text-slate-300 block">Campus Meet</span>
-                  <span class="text-xs sm:text-sm font-bold text-white mt-0.5 block">Verified</span>
+                  <span class="text-[10px] sm:text-[11px] text-slate-300 block">Universities</span>
+                  <span class="text-xs sm:text-sm font-bold text-white mt-0.5 block">8+ Campuses</span>
                 </div>
               </div>
             </div>
@@ -311,22 +332,22 @@
       </div>
     </section>
 
-    <!-- ==================== CRISP WHITE SECTION: CATEGORIES & LIVE MARKETPLACE ==================== -->
+    <!-- ==================== CATEGORIES & LIVE MARKETPLACE ==================== -->
     <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12 w-full min-w-0">
 
-      <!-- Section Heading (Matches "OUR SERVICES / Financial Guidance for Every Stage of Life.") -->
+      <!-- Section Heading -->
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div class="space-y-2 max-w-xl">
-          <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-slatex-500">CAMPUS CATEGORIES</span>
-          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-slatex-900 leading-[1.15]">
+          <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-slatex-500 dark:text-glacier-300">CAMPUS CATEGORIES</span>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-slatex-900 dark:text-white leading-[1.15]">
             Marketplace Solutions for Every Campus Need.
           </h2>
         </div>
         <div class="flex flex-col sm:flex-row sm:items-center gap-4 lg:max-w-lg">
-          <p class="text-xs sm:text-sm text-slatex-600 leading-relaxed">
-            From study materials and tech repairs to tutoring and campus food, filter listings or connect straight with student sellers.
+          <p class="text-xs sm:text-sm text-slatex-600 dark:text-slate-300 leading-relaxed">
+            Filter listings by campus university, category, or product type and connect straight with student sellers across Zambia.
           </p>
-          <button onclick="resetFilters()" class="px-5 py-2.5 rounded-full text-xs font-semibold bg-glacier-100 hover:bg-glacier-200 text-abyss-900 inline-flex items-center gap-1.5 shrink-0 self-start sm:self-auto transition-colors">
+          <button onclick="resetFilters()" class="px-5 py-2.5 rounded-full text-xs font-semibold bg-glacier-100 hover:bg-glacier-200 dark:bg-abyss-800 dark:hover:bg-abyss-700 text-abyss-900 dark:text-glacier-300 inline-flex items-center gap-1.5 shrink-0 self-start sm:self-auto transition-colors">
             <span>View All</span>
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
@@ -335,110 +356,126 @@
         </div>
       </div>
 
-      <!-- 5 Ice-Blue Category Quick-Filter Cards (Matches Reference 5-Card Row) -->
+      <!-- 5 Ice-Blue Category Quick-Filter Cards -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-5">
-        <button onclick="quickSelectCategory('Electronics')" class="tactile-card text-left rounded-2xl bg-glacier-50 hover:bg-glacier-100 border border-glacier-200/70 p-5 flex flex-col justify-between gap-5">
+        <button onclick="quickSelectCategory('Electronics')" class="tactile-card text-left rounded-2xl bg-glacier-50 hover:bg-glacier-100 dark:bg-abyss-900 dark:hover:bg-abyss-800 border border-glacier-200/70 dark:border-white/10 p-5 flex flex-col justify-between gap-5">
           <div class="space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-glacier-200/70 text-abyss-800 flex items-center justify-center">
+            <div class="w-10 h-10 rounded-xl bg-glacier-200/70 dark:bg-abyss-800 text-abyss-800 dark:text-glacier-300 flex items-center justify-center">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
             </div>
             <div>
-              <h3 class="font-bold text-sm sm:text-base text-slatex-900 leading-snug">Electronics &amp; Tech</h3>
-              <p class="text-xs text-slatex-600 mt-1 line-clamp-2">Laptops, accessories, and fast student repairs.</p>
+              <h3 class="font-bold text-sm sm:text-base text-slatex-900 dark:text-white leading-snug">Electronics &amp; Tech</h3>
+              <p class="text-xs text-slatex-600 dark:text-slate-400 mt-1 line-clamp-2">Laptops, accessories, and fast student repairs.</p>
             </div>
           </div>
-          <span class="w-8 h-8 rounded-full border border-slatex-200 bg-white text-abyss-900 flex items-center justify-center text-xs">→</span>
+          <span class="w-8 h-8 rounded-full border border-slatex-200 dark:border-white/15 bg-white dark:bg-abyss-950 text-abyss-900 dark:text-glacier-300 flex items-center justify-center text-xs">→</span>
         </button>
 
-        <button onclick="quickSelectCategory('Tutoring')" class="tactile-card text-left rounded-2xl bg-glacier-50 hover:bg-glacier-100 border border-glacier-200/70 p-5 flex flex-col justify-between gap-5">
+        <button onclick="quickSelectCategory('Tutoring')" class="tactile-card text-left rounded-2xl bg-glacier-50 hover:bg-glacier-100 dark:bg-abyss-900 dark:hover:bg-abyss-800 border border-glacier-200/70 dark:border-white/10 p-5 flex flex-col justify-between gap-5">
           <div class="space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-glacier-200/70 text-abyss-800 flex items-center justify-center">
+            <div class="w-10 h-10 rounded-xl bg-glacier-200/70 dark:bg-abyss-800 text-abyss-800 dark:text-glacier-300 flex items-center justify-center">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
             </div>
             <div>
-              <h3 class="font-bold text-sm sm:text-base text-slatex-900 leading-snug">Academic Tutoring</h3>
-              <p class="text-xs text-slatex-600 mt-1 line-clamp-2">Peer-led tutorials and exam prep sessions.</p>
+              <h3 class="font-bold text-sm sm:text-base text-slatex-900 dark:text-white leading-snug">Academic Tutoring</h3>
+              <p class="text-xs text-slatex-600 dark:text-slate-400 mt-1 line-clamp-2">Peer-led tutorials and exam prep sessions.</p>
             </div>
           </div>
-          <span class="w-8 h-8 rounded-full border border-slatex-200 bg-white text-abyss-900 flex items-center justify-center text-xs">→</span>
+          <span class="w-8 h-8 rounded-full border border-slatex-200 dark:border-white/15 bg-white dark:bg-abyss-950 text-abyss-900 dark:text-glacier-300 flex items-center justify-center text-xs">→</span>
         </button>
 
-        <button onclick="quickSelectCategory('Design & Tech')" class="tactile-card text-left rounded-2xl bg-glacier-50 hover:bg-glacier-100 border border-glacier-200/70 p-5 flex flex-col justify-between gap-5">
+        <button onclick="quickSelectCategory('Design & Tech')" class="tactile-card text-left rounded-2xl bg-glacier-50 hover:bg-glacier-100 dark:bg-abyss-900 dark:hover:bg-abyss-800 border border-glacier-200/70 dark:border-white/10 p-5 flex flex-col justify-between gap-5">
           <div class="space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-glacier-200/70 text-abyss-800 flex items-center justify-center">
+            <div class="w-10 h-10 rounded-xl bg-glacier-200/70 dark:bg-abyss-800 text-abyss-800 dark:text-glacier-300 flex items-center justify-center">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
             </div>
             <div>
-              <h3 class="font-bold text-sm sm:text-base text-slatex-900 leading-snug">Design &amp; Coding</h3>
-              <p class="text-xs text-slatex-600 mt-1 line-clamp-2">Posters, branding, websites, and software.</p>
+              <h3 class="font-bold text-sm sm:text-base text-slatex-900 dark:text-white leading-snug">Design &amp; Coding</h3>
+              <p class="text-xs text-slatex-600 dark:text-slate-400 mt-1 line-clamp-2">Posters, branding, websites, and software.</p>
             </div>
           </div>
-          <span class="w-8 h-8 rounded-full border border-slatex-200 bg-white text-abyss-900 flex items-center justify-center text-xs">→</span>
+          <span class="w-8 h-8 rounded-full border border-slatex-200 dark:border-white/15 bg-white dark:bg-abyss-950 text-abyss-900 dark:text-glacier-300 flex items-center justify-center text-xs">→</span>
         </button>
 
-        <button onclick="quickSelectCategory('Books & Study')" class="tactile-card text-left rounded-2xl bg-glacier-50 hover:bg-glacier-100 border border-glacier-200/70 p-5 flex flex-col justify-between gap-5">
+        <button onclick="quickSelectCategory('Books & Study')" class="tactile-card text-left rounded-2xl bg-glacier-50 hover:bg-glacier-100 dark:bg-abyss-900 dark:hover:bg-abyss-800 border border-glacier-200/70 dark:border-white/10 p-5 flex flex-col justify-between gap-5">
           <div class="space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-glacier-200/70 text-abyss-800 flex items-center justify-center">
+            <div class="w-10 h-10 rounded-xl bg-glacier-200/70 dark:bg-abyss-800 text-abyss-800 dark:text-glacier-300 flex items-center justify-center">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
             </div>
             <div>
-              <h3 class="font-bold text-sm sm:text-base text-slatex-900 leading-snug">Books &amp; Notes</h3>
-              <p class="text-xs text-slatex-600 mt-1 line-clamp-2">Textbooks, past papers, and study guides.</p>
+              <h3 class="font-bold text-sm sm:text-base text-slatex-900 dark:text-white leading-snug">Books &amp; Notes</h3>
+              <p class="text-xs text-slatex-600 dark:text-slate-400 mt-1 line-clamp-2">Textbooks, past papers, and study guides.</p>
             </div>
           </div>
-          <span class="w-8 h-8 rounded-full border border-slatex-200 bg-white text-abyss-900 flex items-center justify-center text-xs">→</span>
+          <span class="w-8 h-8 rounded-full border border-slatex-200 dark:border-white/15 bg-white dark:bg-abyss-950 text-abyss-900 dark:text-glacier-300 flex items-center justify-center text-xs">→</span>
         </button>
 
-        <button onclick="quickSelectCategory('Food & Snacks')" class="col-span-2 sm:col-span-1 tactile-card text-left rounded-2xl bg-glacier-50 hover:bg-glacier-100 border border-glacier-200/70 p-5 flex flex-col justify-between gap-5">
+        <button onclick="quickSelectCategory('Food & Snacks')" class="col-span-2 sm:col-span-1 tactile-card text-left rounded-2xl bg-glacier-50 hover:bg-glacier-100 dark:bg-abyss-900 dark:hover:bg-abyss-800 border border-glacier-200/70 dark:border-white/10 p-5 flex flex-col justify-between gap-5">
           <div class="space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-glacier-200/70 text-abyss-800 flex items-center justify-center">
+            <div class="w-10 h-10 rounded-xl bg-glacier-200/70 dark:bg-abyss-800 text-abyss-800 dark:text-glacier-300 flex items-center justify-center">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             </div>
             <div>
-              <h3 class="font-bold text-sm sm:text-base text-slatex-900 leading-snug">Hostel Snacks</h3>
-              <p class="text-xs text-slatex-600 mt-1 line-clamp-2">Fresh meals, wraps, and late-night delivery.</p>
+              <h3 class="font-bold text-sm sm:text-base text-slatex-900 dark:text-white leading-snug">Hostel Snacks</h3>
+              <p class="text-xs text-slatex-600 dark:text-slate-400 mt-1 line-clamp-2">Fresh meals, wraps, and late-night delivery.</p>
             </div>
           </div>
-          <span class="w-8 h-8 rounded-full border border-slatex-200 bg-white text-abyss-900 flex items-center justify-center text-xs">→</span>
+          <span class="w-8 h-8 rounded-full border border-slatex-200 dark:border-white/15 bg-white dark:bg-abyss-950 text-abyss-900 dark:text-glacier-300 flex items-center justify-center text-xs">→</span>
         </button>
       </div>
 
-      <!-- Search & Filter Pill Controls -->
-      <div class="flex flex-col lg:flex-row gap-3 sm:gap-4 items-stretch lg:items-center justify-between bg-glacier-50 p-3 sm:p-4 rounded-3xl border border-glacier-200/80 w-full min-w-0">
+      <!-- Search, Type, University & Category Filter Bar -->
+      <div class="flex flex-col xl:flex-row gap-3 sm:gap-4 items-stretch xl:items-center justify-between bg-glacier-50 dark:bg-abyss-900 p-3 sm:p-4 rounded-3xl border border-glacier-200/80 dark:border-white/10 w-full min-w-0">
         <div class="relative flex-1 min-w-0">
           <svg class="w-5 h-5 text-slatex-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
-          <input id="search-input" type="text" oninput="renderMarketplace()" placeholder="Search products, services, or student businesses..." class="w-full pl-11 pr-4 py-3 rounded-full bg-white text-sm text-slatex-900 placeholder-slatex-400 border border-slatex-200 focus:outline-none focus:border-abyss-800 transition-all" />
+          <input id="search-input" type="text" oninput="renderMarketplace()" placeholder="Search products, services, universities, or student businesses..." class="w-full pl-11 pr-4 py-3 rounded-full bg-white dark:bg-abyss-950 text-sm text-slatex-900 dark:text-white placeholder-slatex-400 border border-slatex-200 dark:border-white/15 focus:outline-none focus:border-abyss-800 dark:focus:border-glacier-300 transition-all" />
         </div>
 
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 max-w-full">
-          <button onclick="setTypeFilter('all')" id="filter-type-all" class="type-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-abyss-900 text-white transition-all">
-            All Items
-          </button>
-          <button onclick="setTypeFilter('product')" id="filter-type-product" class="type-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white text-slatex-600 border border-slatex-200 hover:bg-glacier-100 transition-all">
-            Products
-          </button>
-          <button onclick="setTypeFilter('service')" id="filter-type-service" class="type-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white text-slatex-600 border border-slate-200 hover:bg-glacier-100 transition-all">
-            Services
-          </button>
-        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 max-w-full">
+            <button onclick="setTypeFilter('all')" id="filter-type-all" class="type-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-abyss-900 dark:bg-glacier-300 text-white dark:text-abyss-950 transition-all">
+              All Items
+            </button>
+            <button onclick="setTypeFilter('product')" id="filter-type-product" class="type-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-abyss-950 text-slatex-600 dark:text-slate-300 border border-slatex-200 dark:border-white/15 hover:bg-glacier-100 transition-all">
+              Products
+            </button>
+            <button onclick="setTypeFilter('service')" id="filter-type-service" class="type-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-abyss-950 text-slatex-600 dark:text-slate-300 border border-slate-200 dark:border-white/15 hover:bg-glacier-100 transition-all">
+              Services
+            </button>
+          </div>
 
-        <select id="category-filter" onchange="renderMarketplace()" class="w-full lg:w-auto px-4 py-3 rounded-full bg-white text-xs font-semibold text-slatex-700 border border-slatex-200 focus:border-abyss-800 focus:outline-none cursor-pointer">
-          <option value="All">All Categories</option>
-          <option value="Electronics">Electronics &amp; Gadgets</option>
-          <option value="Books & Study">Books &amp; Study Notes</option>
-          <option value="Tutoring">Academic Tutoring</option>
-          <option value="Design & Tech">Design, Coding &amp; Media</option>
-          <option value="Fashion & Lifestyle">Fashion &amp; Dorm Essentials</option>
-          <option value="Food & Snacks">Campus Snacks &amp; Catering</option>
-        </select>
+          <select id="university-filter" onchange="renderMarketplace()" class="w-full sm:w-auto px-4 py-3 rounded-full bg-white dark:bg-abyss-950 text-xs font-semibold text-slatex-700 dark:text-slate-200 border border-slatex-200 dark:border-white/15 focus:border-abyss-800 dark:focus:border-glacier-300 focus:outline-none cursor-pointer">
+            <option value="All">All Universities</option>
+            <option value="UNZA">UNZA (University of Zambia)</option>
+            <option value="UNILUS">UNILUS (University of Lusaka)</option>
+            <option value="NIPA">NIPA</option>
+            <option value="LMMU">LMMU (Levy Mwanawasa Medical Univ.)</option>
+            <option value="CBU">CBU (Copperbelt University)</option>
+            <option value="NRDC">NRDC</option>
+            <option value="APEX">Lusaka Apex Medical Univ. (APEX)</option>
+            <option value="Mulungushi University">Mulungushi University</option>
+            <option value="Other Campus">Other University / College</option>
+          </select>
+
+          <select id="category-filter" onchange="renderMarketplace()" class="w-full sm:w-auto px-4 py-3 rounded-full bg-white dark:bg-abyss-950 text-xs font-semibold text-slatex-700 dark:text-slate-200 border border-slatex-200 dark:border-white/15 focus:border-abyss-800 dark:focus:border-glacier-300 focus:outline-none cursor-pointer">
+            <option value="All">All Categories</option>
+            <option value="Electronics">Electronics &amp; Gadgets</option>
+            <option value="Books & Study">Books &amp; Study Notes</option>
+            <option value="Tutoring">Academic Tutoring</option>
+            <option value="Design & Tech">Design, Coding &amp; Media</option>
+            <option value="Fashion & Lifestyle">Fashion &amp; Dorm Essentials</option>
+            <option value="Food & Snacks">Campus Snacks &amp; Catering</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
       </div>
 
       <!-- Live Marketplace Listings Grid -->
       <div id="marketplace-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 w-full"></div>
 
-      <!-- Split Banner + Testimonial Card (Matches "A Partner in What's Next." + Quote Box) -->
+      <!-- Split Banner + Testimonial Card -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 pt-2">
         <div class="lg:col-span-8 novara-hero-surface rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden flex flex-col justify-between min-h-[240px]">
           <div class="relative z-10 max-w-md space-y-3">
@@ -447,7 +484,7 @@
               A Partner in Campus Growth.
             </h3>
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Set up your digital storefront in minutes, showcase your portfolio, and let classmates reach you directly on WhatsApp.
+              Set up your Student Business (SB) storefront in minutes, upload photos from your gallery, and let students across UNZA, UNILUS, NIPA, LMMU, CBU, NRDC, APEX, and Mulungushi reach you directly on WhatsApp.
             </p>
             <div class="pt-2">
               <button onclick="openRegisterModal()" class="btn-mint px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-mint-glow inline-flex items-center gap-2">
@@ -461,61 +498,61 @@
           </div>
         </div>
 
-        <div class="lg:col-span-4 rounded-3xl bg-glacier-50 border border-glacier-200/80 p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div class="lg:col-span-4 rounded-3xl bg-glacier-50 dark:bg-abyss-900 border border-glacier-200/80 dark:border-white/10 p-6 sm:p-8 flex flex-col justify-between gap-6">
           <div class="space-y-3">
-            <span class="text-4xl font-extrabold text-abyss-800 leading-none">“</span>
-            <p class="text-sm text-slatex-900 font-medium leading-relaxed">
-              Connecting a WhatsApp business number makes campus deals effortless—buyers see your work and message you in one tap.
+            <span class="text-4xl font-extrabold text-abyss-800 dark:text-glacier-300 leading-none">“</span>
+            <p class="text-sm text-slatex-900 dark:text-slate-100 font-medium leading-relaxed">
+              Connecting a WhatsApp business number makes campus deals effortless—buyers see your product thumbnail and message you in one tap.
             </p>
           </div>
-          <div class="flex items-center justify-between pt-2 border-t border-glacier-200/70">
-            <span class="text-xs font-semibold text-slatex-600">— UNZA Student Hub</span>
-            <button onclick="navigateTo('directory')" class="w-8 h-8 rounded-full border border-slatex-300 bg-white text-abyss-900 flex items-center justify-center text-xs hover:bg-glacier-100">
+          <div class="flex items-center justify-between pt-2 border-t border-glacier-200/70 dark:border-white/10">
+            <span class="text-xs font-semibold text-slatex-600 dark:text-slate-400">— Student Business (SB) Hub</span>
+            <button onclick="navigateTo('directory')" class="w-8 h-8 rounded-full border border-slatex-300 dark:border-white/15 bg-white dark:bg-abyss-950 text-abyss-900 dark:text-glacier-300 flex items-center justify-center text-xs hover:bg-glacier-100">
               →
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Bottom 4-Column Metric Bar (Matches 1,200+ / 4.9/5 / $750M+ / 15+ row) -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 py-6 border-t border-slatex-200">
+      <!-- Bottom 4-Column Metric Bar -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 py-6 border-t border-slatex-200 dark:border-white/10">
         <div class="flex items-center gap-3.5">
-          <div class="w-10 h-10 rounded-xl bg-glacier-50 border border-glacier-200 text-abyss-800 flex items-center justify-center shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-glacier-50 dark:bg-abyss-900 border border-glacier-200 dark:border-white/10 text-abyss-800 dark:text-glacier-300 flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5"/></svg>
           </div>
           <div>
-            <span id="stat-stores-count" class="text-xl sm:text-2xl font-bold text-slatex-900 block leading-none">0</span>
-            <span class="text-xs text-slatex-500 mt-1 block">Registered Stores</span>
+            <span id="stat-stores-count" class="text-xl sm:text-2xl font-bold text-slatex-900 dark:text-white block leading-none">0</span>
+            <span class="text-xs text-slatex-500 dark:text-slate-400 mt-1 block">Registered Stores</span>
           </div>
         </div>
 
         <div class="flex items-center gap-3.5">
-          <div class="w-10 h-10 rounded-xl bg-glacier-50 border border-glacier-200 text-abyss-800 flex items-center justify-center shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-glacier-50 dark:bg-abyss-900 border border-glacier-200 dark:border-white/10 text-abyss-800 dark:text-glacier-300 flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
           </div>
           <div>
-            <span id="stat-listings-count" class="text-xl sm:text-2xl font-bold text-slatex-900 block leading-none">0</span>
-            <span class="text-xs text-slatex-500 mt-1 block">Active Listings</span>
+            <span id="stat-listings-count" class="text-xl sm:text-2xl font-bold text-slatex-900 dark:text-white block leading-none">0</span>
+            <span class="text-xs text-slatex-500 dark:text-slate-400 mt-1 block">Active Listings</span>
           </div>
         </div>
 
         <div class="flex items-center gap-3.5">
-          <div class="w-10 h-10 rounded-xl bg-glacier-50 border border-glacier-200 text-abyss-800 flex items-center justify-center shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-glacier-50 dark:bg-abyss-900 border border-glacier-200 dark:border-white/10 text-abyss-800 dark:text-glacier-300 flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
           </div>
           <div>
-            <span class="text-xl sm:text-2xl font-bold text-slatex-900 block leading-none">1-Tap</span>
-            <span class="text-xs text-slatex-500 mt-1 block">WhatsApp Direct</span>
+            <span class="text-xl sm:text-2xl font-bold text-slatex-900 dark:text-white block leading-none">1-Tap</span>
+            <span class="text-xs text-slatex-500 dark:text-slate-400 mt-1 block">WhatsApp Direct</span>
           </div>
         </div>
 
         <div class="flex items-center gap-3.5">
-          <div class="w-10 h-10 rounded-xl bg-glacier-50 border border-glacier-200 text-abyss-800 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          <div class="w-10 h-10 rounded-xl bg-glacier-50 dark:bg-abyss-900 border border-glacier-200 dark:border-white/10 text-abyss-800 dark:text-glacier-300 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
           </div>
           <div>
-            <span class="text-xl sm:text-2xl font-bold text-slatex-900 block leading-none">UNZA</span>
-            <span class="text-xs text-slatex-500 mt-1 block">Lusaka Campus</span>
+            <span class="text-xl sm:text-2xl font-bold text-slatex-900 dark:text-white block leading-none">Zambia</span>
+            <span class="text-xs text-slatex-500 dark:text-slate-400 mt-1 block">8+ Universities</span>
           </div>
         </div>
       </div>
@@ -524,15 +561,29 @@
 
   <!-- ==================== VIEW 2: STUDENT BUSINESS DIRECTORY ==================== -->
   <section id="view-directory" class="hidden flex-1 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8 w-full min-w-0">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-slatex-200">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-slatex-200 dark:border-white/10">
       <div>
-        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-slatex-500">STUDENT ENTREPRENEURS</span>
-        <h2 class="text-2xl sm:text-4xl font-bold text-slatex-900 mt-1">Campus Business Directory</h2>
-        <p class="text-sm text-slatex-600 mt-1">Browse student-run storefronts, portfolios, and connected WhatsApp numbers.</p>
+        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-slatex-500 dark:text-glacier-300">STUDENT ENTREPRENEURS</span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-slatex-900 dark:text-white mt-1">Student Business Directory</h2>
+        <p class="text-sm text-slatex-600 dark:text-slate-300 mt-1">Browse student-run storefronts across UNZA, UNILUS, NIPA, LMMU, CBU, NRDC, APEX, and Mulungushi University.</p>
       </div>
-      <button onclick="openRegisterModal()" class="btn-abyss px-5 py-3 rounded-full text-xs font-semibold self-start sm:self-auto">
-        + List Your Business
-      </button>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <select id="directory-university-filter" onchange="renderBusinesses()" class="px-4 py-3 rounded-full bg-glacier-50 dark:bg-abyss-900 text-xs font-semibold text-slatex-700 dark:text-slate-200 border border-glacier-200 dark:border-white/15 focus:outline-none">
+          <option value="All">All Universities</option>
+          <option value="UNZA">UNZA</option>
+          <option value="UNILUS">UNILUS</option>
+          <option value="NIPA">NIPA</option>
+          <option value="LMMU">LMMU</option>
+          <option value="CBU">CBU</option>
+          <option value="NRDC">NRDC</option>
+          <option value="APEX">APEX</option>
+          <option value="Mulungushi University">Mulungushi University</option>
+          <option value="Other Campus">Other Campus</option>
+        </select>
+        <button onclick="openRegisterModal()" class="btn-abyss dark:bg-glacier-300 dark:text-abyss-950 px-5 py-3 rounded-full text-xs font-semibold self-start sm:self-auto">
+          + List Your Business
+        </button>
+      </div>
     </div>
 
     <div id="businesses-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 w-full"></div>
@@ -543,44 +594,46 @@
     <div id="dashboard-content" class="w-full min-w-0"></div>
   </section>
 
-  <!-- ==================== FOOTER (CLEAN EDITORIAL FOOTER) ==================== -->
-  <footer class="border-t border-slatex-200 bg-white py-10 mt-auto w-full">
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slatex-200 dark:border-white/10 bg-white dark:bg-abyss-950 py-10 mt-auto w-full">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div class="flex items-center gap-2.5">
-          <svg class="w-6 h-6" viewBox="0 0 28 24" fill="none">
-            <path d="M12 2L2 22H16L12 2Z" fill="#071B24" />
-            <path d="M17 9L11 22H26L17 9Z" fill="#49B5AC" />
+          <svg class="w-8 h-8 rounded-lg" viewBox="0 0 120 120" fill="none">
+            <rect width="120" height="120" rx="22" fill="#1EC5CD"/>
+            <path d="M22 46C28 24 49 12 72 16C84 18 94 25 100 35L108 30L103 52L81 47L89 42C84 35 77 30 68 29C52 26 37 35 33 50L22 46Z" fill="#FFFFFF" stroke="#1049D8" stroke-width="5"/>
+            <path d="M98 74C92 96 71 108 48 104C36 102 26 95 20 85L12 90L17 68L39 73L31 78C36 85 43 90 52 91C68 94 83 85 87 70L98 74Z" fill="#FFFFFF" stroke="#1049D8" stroke-width="5"/>
+            <text x="60" y="66" text-anchor="middle" fill="#051922" font-family="Inter, sans-serif" font-weight="800" font-size="18">SB Hub</text>
           </svg>
           <div>
-            <span class="font-bold text-slatex-900 text-base block leading-none">UNZA Exchange</span>
-            <span class="text-[9px] font-semibold uppercase tracking-[0.18em] text-slatex-500 block mt-0.5">Student Business Hub</span>
+            <span class="font-bold text-slatex-900 dark:text-white text-base block leading-none">Student Business (SB)</span>
+            <span class="text-[9px] font-semibold uppercase tracking-[0.18em] text-slatex-500 dark:text-slate-400 block mt-0.5">Inter-University Student Hub</span>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-6 text-xs font-medium text-slatex-600">
-          <button onclick="navigateTo('marketplace')" class="hover:text-abyss-900">Explore</button>
-          <button onclick="navigateTo('directory')" class="hover:text-abyss-900">Businesses</button>
-          <button onclick="navigateTo('dashboard')" class="hover:text-abyss-900">My Business</button>
-          <button onclick="openRegisterModal()" class="hover:text-abyss-900">Create Store</button>
+        <div class="flex flex-wrap items-center gap-6 text-xs font-medium text-slatex-600 dark:text-slate-300">
+          <button onclick="navigateTo('marketplace')" class="hover:text-abyss-900 dark:hover:text-glacier-300">Explore</button>
+          <button onclick="navigateTo('directory')" class="hover:text-abyss-900 dark:hover:text-glacier-300">Businesses</button>
+          <button onclick="navigateTo('dashboard')" class="hover:text-abyss-900 dark:hover:text-glacier-300">My Business</button>
+          <button onclick="openRegisterModal()" class="hover:text-abyss-900 dark:hover:text-glacier-300">Create Store</button>
         </div>
 
-        <p class="text-[11px] font-semibold uppercase tracking-[0.15em] text-slatex-500">
-          Created by QUANTUM technologies • Lusaka
+        <p class="text-[11px] font-semibold uppercase tracking-[0.15em] text-slatex-500 dark:text-slate-400">
+          Created by QUANTUM technologies • Zambia
         </p>
       </div>
 
-      <div class="pt-6 border-t border-slatex-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slatex-400">
-        <span>© 2026 UNZA Exchange • Created by QUANTUM technologies.</span>
-        <span>Direct Campus Connections via WhatsApp</span>
+      <div class="pt-6 border-t border-slatex-100 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slatex-400">
+        <span>© 2026 Student Business (SB Hub) • Created by QUANTUM technologies.</span>
+        <span>UNZA • UNILUS • NIPA • LMMU • CBU • NRDC • APEX • Mulungushi University</span>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== MODAL: BUSINESS PUBLIC PROFILE & PORTFOLIO ==================== -->
+  <!-- ==================== MODAL: BUSINESS PUBLIC PROFILE & GALLERY ==================== -->
   <div id="profile-modal" class="fixed inset-0 z-50 hidden bg-abyss-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-white border border-slatex-200 rounded-3xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-hero-glass p-5 sm:p-8 relative my-auto">
-      <button onclick="closeModal('profile-modal')" aria-label="Close modal" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-full bg-glacier-50 border border-glacier-200 flex items-center justify-center text-slatex-600 hover:bg-glacier-100">
+    <div class="bg-white dark:bg-abyss-900 border border-slatex-200 dark:border-white/15 rounded-3xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-hero-glass p-5 sm:p-8 relative my-auto">
+      <button onclick="closeModal('profile-modal')" aria-label="Close modal" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-full bg-glacier-50 dark:bg-abyss-800 border border-glacier-200 dark:border-white/15 flex items-center justify-center text-slatex-600 dark:text-slate-200 hover:bg-glacier-100 z-10">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
       <div id="profile-modal-body" class="space-y-6"></div>
@@ -589,57 +642,85 @@
 
   <!-- ==================== MODAL: REGISTER STUDENT BUSINESS ==================== -->
   <div id="register-modal" class="fixed inset-0 z-50 hidden bg-abyss-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-white border border-slatex-200 rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-hero-glass p-5 sm:p-8 relative my-auto">
-      <button onclick="closeModal('register-modal')" aria-label="Close modal" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-full bg-glacier-50 border border-glacier-200 flex items-center justify-center text-slatex-600">
+    <div class="bg-white dark:bg-abyss-900 border border-slatex-200 dark:border-white/15 rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-hero-glass p-5 sm:p-8 relative my-auto">
+      <button onclick="closeModal('register-modal')" aria-label="Close modal" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-full bg-glacier-50 dark:bg-abyss-800 border border-glacier-200 dark:border-white/15 flex items-center justify-center text-slatex-600 dark:text-slate-200">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
       <div class="space-y-1 mb-6 pr-8">
-        <span class="text-[11px] font-bold text-glacier-500 uppercase tracking-[0.18em]">Launch Your Store</span>
-        <h3 class="text-xl sm:text-2xl font-bold text-slatex-900">Register Student Business</h3>
-        <p class="text-xs text-slatex-500">Create your storefront and connect your WhatsApp number so buyers can reach you directly.</p>
+        <span class="text-[11px] font-bold text-glacier-500 dark:text-glacier-300 uppercase tracking-[0.18em]">Launch Your Store</span>
+        <h3 class="text-xl sm:text-2xl font-bold text-slatex-900 dark:text-white">Register Student Business</h3>
+        <p class="text-xs text-slatex-500 dark:text-slate-400">Create your storefront, upload a profile thumbnail of what you sell, and connect your WhatsApp number.</p>
       </div>
       <form id="register-business-form" onsubmit="handleRegisterBusiness(event)" class="space-y-4">
+        <!-- Business Profile Thumbnail Upload -->
+        <div class="p-4 rounded-2xl bg-glacier-50 dark:bg-abyss-950 border border-glacier-200 dark:border-white/15 flex items-center gap-4">
+          <div id="reg-thumb-preview-wrap" class="w-16 h-16 rounded-2xl bg-abyss-900 text-glacier-300 flex items-center justify-center font-bold text-lg overflow-hidden shrink-0 border border-glacier-300/30">
+            <span>SB</span>
+          </div>
+          <div class="flex-1 min-w-0 space-y-1.5">
+            <label class="block text-xs font-semibold text-slatex-700 dark:text-slate-200">Store Profile Thumbnail (Product / Brand Photo)</label>
+            <input type="file" id="reg-thumb-file" accept="image/*" onchange="previewRegisterThumbnail(event)" class="block w-full text-xs text-slatex-600 dark:text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-abyss-900 file:text-white dark:file:bg-glacier-300 dark:file:text-abyss-950 cursor-pointer" />
+            <p class="text-[11px] text-slatex-500 dark:text-slate-400">Choose a picture from your phone gallery or computer files.</p>
+          </div>
+        </div>
+
         <div>
-          <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Business / Brand Name *</label>
-          <input required type="text" id="reg-biz-name" placeholder="Enter your business name" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none" />
+          <label class="block text-xs font-semibold text-slatex-700 dark:text-slate-200 mb-1.5">Business / Brand Name *</label>
+          <input required type="text" id="reg-biz-name" placeholder="Enter your business name" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 dark:bg-abyss-950 text-sm text-slatex-900 dark:text-white border border-glacier-200 dark:border-white/15 focus:border-abyss-800 dark:focus:border-glacier-300 focus:outline-none" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Student Owner Name *</label>
-            <input required type="text" id="reg-owner-name" placeholder="Your full name" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none" />
+            <label class="block text-xs font-semibold text-slatex-700 dark:text-slate-200 mb-1.5">Student Owner Name *</label>
+            <input required type="text" id="reg-owner-name" placeholder="Your full name" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 dark:bg-abyss-950 text-sm text-slatex-900 dark:text-white border border-glacier-200 dark:border-white/15 focus:border-abyss-800 dark:focus:border-glacier-300 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Primary Category *</label>
-            <select id="reg-category" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none">
+            <label class="block text-xs font-semibold text-slatex-700 dark:text-slate-200 mb-1.5">University / Campus *</label>
+            <select id="reg-university" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 dark:bg-abyss-950 text-sm text-slatex-900 dark:text-white border border-glacier-200 dark:border-white/15 focus:border-abyss-800 dark:focus:border-glacier-300 focus:outline-none">
+              <option value="UNZA">UNZA (University of Zambia)</option>
+              <option value="UNILUS">UNILUS (University of Lusaka)</option>
+              <option value="NIPA">NIPA</option>
+              <option value="LMMU">LMMU (Levy Mwanawasa Medical Univ.)</option>
+              <option value="CBU">CBU (Copperbelt University)</option>
+              <option value="NRDC">NRDC</option>
+              <option value="APEX">Lusaka Apex Medical Univ. (APEX)</option>
+              <option value="Mulungushi University">Mulungushi University</option>
+              <option value="Other Campus">Other University / College</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slatex-700 dark:text-slate-200 mb-1.5">Primary Category *</label>
+            <select id="reg-category" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 dark:bg-abyss-950 text-sm text-slatex-900 dark:text-white border border-glacier-200 dark:border-white/15 focus:border-abyss-800 dark:focus:border-glacier-300 focus:outline-none">
               <option value="Electronics">Electronics &amp; Gadgets</option>
               <option value="Books & Study">Books &amp; Study Notes</option>
               <option value="Tutoring">Academic Tutoring</option>
               <option value="Design & Tech">Design, Coding &amp; Media</option>
               <option value="Fashion & Lifestyle">Fashion &amp; Dorm Essentials</option>
               <option value="Food & Snacks">Campus Snacks &amp; Catering</option>
+              <option value="Other">Other</option>
             </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slatex-700 dark:text-slate-200 mb-1.5">Hostel / Campus Area</label>
+            <input type="text" id="reg-location" placeholder="e.g., Main Campus, Silverest, Riverside" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 dark:bg-abyss-950 text-sm text-slatex-900 dark:text-white border border-glacier-200 dark:border-white/15 focus:border-abyss-800 dark:focus:border-glacier-300 focus:outline-none" />
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Campus Phone Number *</label>
-            <input required type="tel" id="reg-phone" placeholder="+260 97X XXX XXX" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none" />
+            <label class="block text-xs font-semibold text-slatex-700 dark:text-slate-200 mb-1.5">Campus Phone Number *</label>
+            <input required type="tel" id="reg-phone" placeholder="+260 97X XXX XXX" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 dark:bg-abyss-950 text-sm text-slatex-900 dark:text-white border border-glacier-200 dark:border-white/15 focus:border-abyss-800 dark:focus:border-glacier-300 focus:outline-none" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-whatsapp-600 mb-1.5">WhatsApp Business Number *</label>
-            <input required type="tel" id="reg-whatsapp" placeholder="+260 97X XXX XXX" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-whatsapp-500/40 focus:border-whatsapp-600 focus:outline-none" />
+            <input required type="tel" id="reg-whatsapp" placeholder="+260 97X XXX XXX" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 dark:bg-abyss-950 text-sm text-slatex-900 dark:text-white border border-whatsapp-500/40 focus:border-whatsapp-600 focus:outline-none" />
           </div>
         </div>
-        <p class="text-[11px] text-slatex-500 -mt-2">Buyers will use this WhatsApp number to inquire, negotiate, and arrange payment &amp; delivery with you.</p>
         <div>
-          <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Campus Location / Hostel</label>
-          <input type="text" id="reg-location" placeholder="Campus location or hostel" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none" />
+          <label class="block text-xs font-semibold text-slatex-700 dark:text-slate-200 mb-1.5">Business Description *</label>
+          <textarea required rows="3" id="reg-desc" placeholder="Describe what your business offers..." class="w-full px-4 py-3 rounded-2xl bg-glacier-50 dark:bg-abyss-950 text-sm text-slatex-900 dark:text-white border border-glacier-200 dark:border-white/15 focus:border-abyss-800 dark:focus:border-glacier-300 focus:outline-none"></textarea>
         </div>
-        <div>
-          <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Business Description *</label>
-          <textarea required rows="3" id="reg-desc" placeholder="Describe what your business offers..." class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none"></textarea>
-        </div>
-        <button type="submit" id="reg-submit-btn" class="w-full btn-abyss py-3.5 rounded-full text-sm font-semibold mt-2">
+        <button type="submit" id="reg-submit-btn" class="w-full btn-abyss dark:bg-glacier-300 dark:text-abyss-950 py-3.5 rounded-full text-sm font-semibold mt-2">
           Create Business Profile
         </button>
       </form>
@@ -648,68 +729,77 @@
 
   <!-- ==================== MODAL: ADD PRODUCT / SERVICE / PORTFOLIO ==================== -->
   <div id="listing-modal" class="fixed inset-0 z-50 hidden bg-abyss-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-white border border-slatex-200 rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-hero-glass p-5 sm:p-8 relative my-auto">
-      <button onclick="closeModal('listing-modal')" aria-label="Close modal" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-full bg-glacier-50 border border-glacier-200 flex items-center justify-center text-slatex-600">
+    <div class="bg-white dark:bg-abyss-900 border border-slatex-200 dark:border-white/15 rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-hero-glass p-5 sm:p-8 relative my-auto">
+      <button onclick="closeModal('listing-modal')" aria-label="Close modal" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-full bg-glacier-50 dark:bg-abyss-800 border border-glacier-200 dark:border-white/15 flex items-center justify-center text-slatex-600 dark:text-slate-200">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
       <div class="space-y-1 mb-5 pr-8">
-        <span id="listing-modal-tag" class="text-[11px] font-bold text-glacier-500 uppercase tracking-[0.18em]">New Listing</span>
-        <h3 id="listing-modal-title" class="text-xl sm:text-2xl font-bold text-slatex-900">Post to Marketplace</h3>
+        <span id="listing-modal-tag" class="text-[11px] font-bold text-glacier-500 dark:text-glacier-300 uppercase tracking-[0.18em]">New Listing</span>
+        <h3 id="listing-modal-title" class="text-xl sm:text-2xl font-bold text-slatex-900 dark:text-white">Post to Marketplace</h3>
       </div>
 
-      <div class="flex gap-1.5 p-1 bg-glacier-50 border border-glacier-200 rounded-full mb-5">
-        <button type="button" onclick="setListingFormMode('product')" id="tab-mode-product" class="flex-1 py-2 px-2 rounded-full text-xs font-semibold bg-abyss-900 text-white shadow-sm truncate">
+      <div class="flex gap-1.5 p-1 bg-glacier-50 dark:bg-abyss-950 border border-glacier-200 dark:border-white/15 rounded-full mb-5">
+        <button type="button" onclick="setListingFormMode('product')" id="tab-mode-product" class="flex-1 py-2 px-2 rounded-full text-xs font-semibold bg-abyss-900 dark:bg-glacier-300 text-white dark:text-abyss-950 shadow-sm truncate">
           Product
         </button>
-        <button type="button" onclick="setListingFormMode('service')" id="tab-mode-service" class="flex-1 py-2 px-2 rounded-full text-xs font-semibold text-slatex-600 truncate">
+        <button type="button" onclick="setListingFormMode('service')" id="tab-mode-service" class="flex-1 py-2 px-2 rounded-full text-xs font-semibold text-slatex-600 dark:text-slate-300 truncate">
           Service
         </button>
-        <button type="button" onclick="setListingFormMode('portfolio')" id="tab-mode-portfolio" class="flex-1 py-2 px-2 rounded-full text-xs font-semibold text-slatex-600 truncate">
-          Portfolio
+        <button type="button" onclick="setListingFormMode('portfolio')" id="tab-mode-portfolio" class="flex-1 py-2 px-2 rounded-full text-xs font-semibold text-slatex-600 dark:text-slate-300 truncate">
+          Gallery / Ad
         </button>
       </div>
 
       <form id="create-listing-form" onsubmit="handleCreateListing(event)" class="space-y-4">
         <input type="hidden" id="listing-mode" value="product" />
         <div>
-          <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Title *</label>
-          <input required type="text" id="item-title" placeholder="Listing title" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none" />
+          <label class="block text-xs font-semibold text-slatex-700 dark:text-slate-200 mb-1.5">Title *</label>
+          <input required type="text" id="item-title" placeholder="Listing or promo photo title" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 dark:bg-abyss-950 text-sm text-slatex-900 dark:text-white border border-glacier-200 dark:border-white/15 focus:border-abyss-800 dark:focus:border-glacier-300 focus:outline-none" />
         </div>
 
         <div id="price-condition-row" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Price / Rate (ZMW) *</label>
-            <input type="number" step="0.01" min="1" id="item-price" placeholder="0.00" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none" />
+            <label class="block text-xs font-semibold text-slatex-700 dark:text-slate-200 mb-1.5">Price / Rate (ZMW) *</label>
+            <input type="number" step="0.01" min="1" id="item-price" placeholder="0.00" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 dark:bg-abyss-950 text-sm text-slatex-900 dark:text-white border border-glacier-200 dark:border-white/15 focus:border-abyss-800 dark:focus:border-glacier-300 focus:outline-none" />
           </div>
           <div id="condition-wrap">
-            <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Condition / Delivery</label>
-            <input type="text" id="item-meta" placeholder="Condition or delivery note" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none" />
+            <label class="block text-xs font-semibold text-slatex-700 dark:text-slate-200 mb-1.5">Condition / Delivery</label>
+            <input type="text" id="item-meta" placeholder="Condition or delivery note" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 dark:bg-abyss-950 text-sm text-slatex-900 dark:text-white border border-glacier-200 dark:border-white/15 focus:border-abyss-800 dark:focus:border-glacier-300 focus:outline-none" />
           </div>
         </div>
 
         <div id="category-wrap">
-          <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Category</label>
-          <select id="item-category" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none">
+          <label class="block text-xs font-semibold text-slatex-700 dark:text-slate-200 mb-1.5">Category</label>
+          <select id="item-category" class="w-full px-4 py-3 rounded-2xl bg-glacier-50 dark:bg-abyss-950 text-sm text-slatex-900 dark:text-white border border-glacier-200 dark:border-white/15 focus:border-abyss-800 dark:focus:border-glacier-300 focus:outline-none">
             <option value="Electronics">Electronics &amp; Gadgets</option>
             <option value="Books & Study">Books &amp; Study Notes</option>
             <option value="Tutoring">Academic Tutoring</option>
             <option value="Design & Tech">Design, Coding &amp; Media</option>
             <option value="Fashion & Lifestyle">Fashion &amp; Dorm Essentials</option>
             <option value="Food & Snacks">Campus Snacks &amp; Catering</option>
+            <option value="Other">Other</option>
           </select>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Description *</label>
-          <textarea required rows="3" id="item-desc" placeholder="Share details, availability, or project highlights..." class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none"></textarea>
+          <label class="block text-xs font-semibold text-slatex-700 dark:text-slate-200 mb-1.5">Description *</label>
+          <textarea required rows="3" id="item-desc" placeholder="Share details, availability, or promo details..." class="w-full px-4 py-3 rounded-2xl bg-glacier-50 dark:bg-abyss-950 text-sm text-slatex-900 dark:text-white border border-glacier-200 dark:border-white/15 focus:border-abyss-800 dark:focus:border-glacier-300 focus:outline-none"></textarea>
         </div>
 
-        <div>
-          <label class="block text-xs font-semibold text-slatex-700 mb-1.5">Image URL (Optional)</label>
-          <input type="url" id="item-image" placeholder="https://..." class="w-full px-4 py-3 rounded-2xl bg-glacier-50 text-sm text-slatex-900 border border-glacier-200 focus:border-abyss-800 focus:outline-none" />
+        <!-- Upload from Gallery / Files OR Image URL -->
+        <div class="p-4 rounded-2xl bg-glacier-50 dark:bg-abyss-950 border border-glacier-200 dark:border-white/15 space-y-2.5">
+          <label class="block text-xs font-semibold text-slatex-700 dark:text-slate-200">Upload Photo from Gallery / Files</label>
+          <input type="file" id="item-image-file" accept="image/*" onchange="previewListingImageFile(event)" class="block w-full text-xs text-slatex-600 dark:text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-abyss-900 file:text-white dark:file:bg-glacier-300 dark:file:text-abyss-950 cursor-pointer" />
+          <div id="item-image-preview" class="hidden pt-1">
+            <img id="item-image-preview-img" src="" alt="Preview" class="h-28 w-full object-cover rounded-xl border border-glacier-200 dark:border-white/15" />
+          </div>
+          <div class="pt-1">
+            <label class="block text-[11px] font-medium text-slatex-500 dark:text-slate-400 mb-1">Or paste an Image URL (Optional)</label>
+            <input type="url" id="item-image" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-abyss-900 text-xs text-slatex-900 dark:text-white border border-glacier-200 dark:border-white/15 focus:outline-none" />
+          </div>
         </div>
 
-        <button type="submit" id="listing-submit-btn" class="w-full btn-abyss py-3.5 rounded-full text-sm font-semibold mt-2">
+        <button type="submit" id="listing-submit-btn" class="w-full btn-abyss dark:bg-glacier-300 dark:text-abyss-950 py-3.5 rounded-full text-sm font-semibold mt-2">
           Publish Now
         </button>
       </form>
@@ -718,8 +808,8 @@
 
   <!-- ==================== APPLICATION LOGIC (API-BACKED) ==================== -->
   <script>
-    const MY_BIZ_KEY = 'unza_my_business_id';
-    const APP_CREATOR = 'QUANTUM technologies';
+    const MY_BIZ_KEY = 'sb_hub_my_business_id';
+    const THEME_KEY = 'sb_hub_theme';
     const appState = {
       myBusinessId: Number(localStorage.getItem(MY_BIZ_KEY)) || null,
       businesses: [],
@@ -729,6 +819,104 @@
     };
 
     let currentTypeFilter = 'all';
+
+    // ---------- THEME MANAGEMENT (LIGHT / DARK MODE) ----------
+    function applyTheme(theme) {
+      const root = document.documentElement;
+      const sunIcon = document.getElementById('theme-icon-sun');
+      const moonIcon = document.getElementById('theme-icon-moon');
+      if (theme === 'dark') {
+        root.classList.add('dark');
+        if (sunIcon) sunIcon.classList.remove('hidden');
+        if (moonIcon) moonIcon.classList.add('hidden');
+      } else {
+        root.classList.remove('dark');
+        if (sunIcon) sunIcon.classList.add('hidden');
+        if (moonIcon) moonIcon.classList.remove('hidden');
+      }
+      localStorage.setItem(THEME_KEY, theme);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      applyTheme(isDark ? 'light' : 'dark');
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'dark' || saved === 'light') {
+        applyTheme(saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        applyTheme('dark');
+      } else {
+        applyTheme('light');
+      }
+    }
+
+    // ---------- IMAGE COMPRESSION HELPER FOR GALLERY UPLOADS ----------
+    function compressImageFile(file, maxWidth = 900, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        if (!file) {
+          resolve(null);
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => reject(new Error('Could not process selected image.'));
+          img.src = event.target.result;
+        };
+        reader.onerror = () => reject(new Error('Could not read selected file.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function previewRegisterThumbnail(event) {
+      const file = event.target.files?.[0];
+      const wrap = document.getElementById('reg-thumb-preview-wrap');
+      if (!file) {
+        wrap.innerHTML = '<span>SB</span>';
+        return;
+      }
+      try {
+        const dataUrl = await compressImageFile(file, 480, 0.82);
+        wrap.innerHTML = `<img src="${dataUrl}" alt="Thumbnail preview" class="w-full h-full object-cover" />`;
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    async function previewListingImageFile(event) {
+      const file = event.target.files?.[0];
+      const previewBox = document.getElementById('item-image-preview');
+      const previewImg = document.getElementById('item-image-preview-img');
+      if (!file) {
+        previewBox.classList.add('hidden');
+        previewImg.src = '';
+        return;
+      }
+      try {
+        const dataUrl = await compressImageFile(file, 900, 0.78);
+        previewImg.src = dataUrl;
+        previewBox.classList.remove('hidden');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
 
     function escapeHtml(str) {
       return String(str ?? '')
@@ -743,6 +931,20 @@
       const digits = (rawNumber || '').replace(/\D/g, '');
       const normalized = digits.startsWith('0') ? '260' + digits.slice(1) : digits;
       return `https://wa.me/${normalized}?text=${encodeURIComponent(messageText)}`;
+    }
+
+    function renderBusinessAvatar(biz, sizeClasses = 'w-12 h-12 sm:w-14 sm:h-14 text-lg sm:text-xl') {
+      const initial = escapeHtml((biz.business_name || 'S').charAt(0).toUpperCase());
+      if (biz.thumbnail_url) {
+        return `
+          <div class="${sizeClasses} rounded-2xl bg-abyss-900 text-glacier-300 flex items-center justify-center font-bold overflow-hidden shrink-0 border border-glacier-300/30">
+            <img src="${escapeHtml(biz.thumbnail_url)}" onerror="this.parentElement.innerHTML='${initial}'" alt="${escapeHtml(biz.business_name)}" class="w-full h-full object-cover" />
+          </div>`;
+      }
+      return `
+        <div class="${sizeClasses} rounded-2xl bg-abyss-900 text-glacier-300 flex items-center justify-center font-bold shrink-0">
+          ${initial}
+        </div>`;
     }
 
     async function apiRequest(url, options = {}) {
@@ -772,6 +974,8 @@
           id: p.id,
           businessId: p.business_id,
           businessName: p.business_name,
+          businessThumbnail: p.business_thumbnail || '',
+          university: p.university || 'UNZA',
           whatsappNumber: p.whatsapp_number,
           type: 'product',
           title: p.title,
@@ -786,12 +990,14 @@
           id: s.id,
           businessId: s.business_id,
           businessName: s.business_name,
+          businessThumbnail: s.business_thumbnail || '',
+          university: s.university || 'UNZA',
           whatsappNumber: s.whatsapp_number,
           type: 'service',
           title: s.title,
           price: s.rate_zmw,
           meta: s.delivery_time,
-          category: s.category || 'Tutoring',
+          category: s.category || 'Other',
           description: s.description || '',
           image: s.image_url || ''
         }));
@@ -862,8 +1068,8 @@
       ['all', 'product', 'service'].forEach(t => {
         const btn = document.getElementById(`filter-type-${t}`);
         btn.className = t === type
-          ? 'type-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-abyss-900 text-white transition-all'
-          : 'type-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white text-slatex-600 border border-slatex-200 hover:bg-glacier-100 transition-all';
+          ? 'type-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-abyss-900 dark:bg-glacier-300 text-white dark:text-abyss-950 transition-all'
+          : 'type-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-abyss-950 text-slatex-600 dark:text-slate-300 border border-slatex-200 dark:border-white/15 hover:bg-glacier-100 transition-all';
       });
       renderMarketplace();
     }
@@ -878,6 +1084,7 @@
     function resetFilters() {
       document.getElementById('search-input').value = '';
       document.getElementById('category-filter').value = 'All';
+      document.getElementById('university-filter').value = 'All';
       setTypeFilter('all');
     }
 
@@ -885,6 +1092,7 @@
       const grid = document.getElementById('marketplace-grid');
       const query = document.getElementById('search-input').value.toLowerCase().trim();
       const cat = document.getElementById('category-filter').value;
+      const uni = document.getElementById('university-filter').value;
       const bizCount = appState.businesses.length;
       const listCount = appState.listings.length;
 
@@ -895,8 +1103,8 @@
 
       if (appState.loading) {
         grid.innerHTML = `
-          <div class="col-span-full bg-glacier-50 border border-glacier-200 rounded-3xl p-10 text-center">
-            <p class="text-sm font-medium text-slatex-600">Loading campus marketplace...</p>
+          <div class="col-span-full bg-glacier-50 dark:bg-abyss-900 border border-glacier-200 dark:border-white/10 rounded-3xl p-10 text-center">
+            <p class="text-sm font-medium text-slatex-600 dark:text-slate-300">Loading inter-university marketplace...</p>
           </div>`;
         return;
       }
@@ -904,18 +1112,21 @@
       const filtered = appState.listings.filter(item => {
         const matchesType = currentTypeFilter === 'all' || item.type === currentTypeFilter;
         const matchesCat = cat === 'All' || item.category === cat;
+        const itemUni = item.university || 'UNZA';
+        const matchesUni = uni === 'All' || itemUni === uni;
         const matchesSearch = !query ||
           item.title.toLowerCase().includes(query) ||
           item.description.toLowerCase().includes(query) ||
+          itemUni.toLowerCase().includes(query) ||
           (item.businessName && item.businessName.toLowerCase().includes(query));
-        return matchesType && matchesCat && matchesSearch;
+        return matchesType && matchesCat && matchesUni && matchesSearch;
       });
 
       if (filtered.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-full bg-glacier-50 border border-glacier-200 rounded-3xl p-10 text-center space-y-3">
-            <p class="text-lg font-bold text-slatex-900">No listings found</p>
-            <p class="text-sm text-slatex-600">Create a student store and publish your first product or service.</p>
+          <div class="col-span-full bg-glacier-50 dark:bg-abyss-900 border border-glacier-200 dark:border-white/10 rounded-3xl p-10 text-center space-y-3">
+            <p class="text-lg font-bold text-slatex-900 dark:text-white">No listings found</p>
+            <p class="text-sm text-slatex-600 dark:text-slate-400">Create a Student Business store and publish your first product or service.</p>
           </div>`;
         return;
       }
@@ -923,23 +1134,32 @@
       grid.innerHTML = filtered.map(item => {
         const biz = appState.businesses.find(b => b.id === item.businessId);
         const bizName = item.businessName || (biz && biz.business_name) || 'Student Seller';
+        const bizThumb = item.businessThumbnail || (biz && biz.thumbnail_url) || '';
+        const uniName = item.university || (biz && biz.university) || 'UNZA';
         const waNumber = item.whatsappNumber || (biz && (biz.whatsapp_number || biz.phone_number)) || '';
         const badgeColor = item.type === 'product'
           ? 'bg-abyss-900 text-glacier-300'
           : 'bg-glacier-300 text-abyss-950';
-        const fallbackImg = 'https://placehold.co/600x400/071B24/9FE2DC?text=UNZA+Exchange';
+        const fallbackImg = 'https://placehold.co/600x400/071B24/9FE2DC?text=Student+Business+SB';
         const waUrl = buildWhatsAppLink(
           waNumber,
-          `Hi ${bizName}, I saw "${item.title}" (ZMW ${Number(item.price).toLocaleString()}) on UNZA Exchange and would like to inquire.`
+          `Hi ${bizName}, I saw "${item.title}" (ZMW ${Number(item.price).toLocaleString()}) on Student Business (SB Hub) and would like to inquire.`
         );
 
+        const miniThumbHtml = bizThumb
+          ? `<img src="${escapeHtml(bizThumb)}" alt="${escapeHtml(bizName)}" class="w-6 h-6 rounded-full object-cover border border-glacier-300/60 shrink-0" />`
+          : `<span class="w-6 h-6 rounded-full bg-abyss-900 text-glacier-300 text-[10px] font-bold flex items-center justify-center shrink-0">${escapeHtml(bizName.charAt(0))}</span>`;
+
         return `
-          <article class="tactile-card bg-white border border-slatex-200 rounded-3xl overflow-hidden shadow-card-soft flex flex-col justify-between min-w-0">
+          <article class="tactile-card bg-white dark:bg-abyss-900 border border-slatex-200 dark:border-white/10 rounded-3xl overflow-hidden shadow-card-soft flex flex-col justify-between min-w-0">
             <div>
               <div class="relative h-48 bg-abyss-900 overflow-hidden">
                 <img src="${escapeHtml(item.image || fallbackImg)}" onerror="this.src='${fallbackImg}'" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover" />
                 <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide ${badgeColor}">
                   ${escapeHtml(item.type)}
+                </span>
+                <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#1EC5CD] text-abyss-950 shadow-sm">
+                  ${escapeHtml(uniName)}
                 </span>
                 <span class="absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full text-xs font-medium bg-abyss-950/85 text-white backdrop-blur-sm">
                   ${escapeHtml(item.category)}
@@ -948,29 +1168,30 @@
 
               <div class="p-5 sm:p-6 space-y-3">
                 <div class="flex items-center justify-between gap-2 min-w-0">
-                  <button onclick="openBusinessProfile(${item.businessId})" class="inline-flex items-center gap-1.5 text-xs font-semibold text-abyss-800 hover:underline text-left min-w-0">
+                  <button onclick="openBusinessProfile(${item.businessId})" class="inline-flex items-center gap-2 text-xs font-semibold text-abyss-800 dark:text-glacier-300 hover:underline text-left min-w-0">
+                    ${miniThumbHtml}
                     <span class="truncate">${escapeHtml(bizName)}</span>
                   </button>
-                  <span class="text-[11px] font-medium text-slatex-500 shrink-0">${escapeHtml(item.meta || 'Available')}</span>
+                  <span class="text-[11px] font-medium text-slatex-500 dark:text-slate-400 shrink-0">${escapeHtml(item.meta || 'Available')}</span>
                 </div>
 
-                <h3 class="text-base sm:text-lg font-bold text-slatex-900 leading-snug line-clamp-2">
+                <h3 class="text-base sm:text-lg font-bold text-slatex-900 dark:text-white leading-snug line-clamp-2">
                   ${escapeHtml(item.title)}
                 </h3>
 
-                <p class="text-xs text-slatex-600 leading-relaxed line-clamp-2">
+                <p class="text-xs text-slatex-600 dark:text-slate-300 leading-relaxed line-clamp-2">
                   ${escapeHtml(item.description)}
                 </p>
               </div>
             </div>
 
-            <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-slatex-100 flex items-center justify-between gap-3">
+            <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-slatex-100 dark:border-white/10 flex items-center justify-between gap-3">
               <div class="min-w-0">
-                <span class="text-[11px] font-medium text-slatex-500 block">${item.type === 'service' ? 'Starting Rate' : 'Price'}</span>
-                <span class="text-lg sm:text-xl font-bold text-slatex-900 truncate block">ZMW ${Number(item.price).toLocaleString()}</span>
+                <span class="text-[11px] font-medium text-slatex-500 dark:text-slate-400 block">${item.type === 'service' ? 'Starting Rate' : 'Price'}</span>
+                <span class="text-lg sm:text-xl font-bold text-slatex-900 dark:text-white truncate block">ZMW ${Number(item.price).toLocaleString()}</span>
               </div>
               <div class="flex items-center gap-2 shrink-0">
-                <button onclick="openBusinessProfile(${item.businessId})" class="px-3.5 py-2.5 rounded-full text-xs font-semibold bg-glacier-50 text-abyss-900 border border-glacier-200 hover:bg-glacier-100 transition-colors">
+                <button onclick="openBusinessProfile(${item.businessId})" class="px-3.5 py-2.5 rounded-full text-xs font-semibold bg-glacier-50 dark:bg-abyss-800 text-abyss-900 dark:text-glacier-300 border border-glacier-200 dark:border-white/15 hover:bg-glacier-100 transition-colors">
                   Store
                 </button>
                 <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full text-xs font-semibold bg-whatsapp-600 hover:bg-whatsapp-500 text-white shadow-sm flex items-center gap-1.5 transition-colors">
@@ -986,62 +1207,67 @@
     // ---------- RENDER BUSINESS DIRECTORY ----------
     function renderBusinesses() {
       const grid = document.getElementById('businesses-grid');
-      if (appState.businesses.length === 0) {
+      const dirUni = document.getElementById('directory-university-filter')?.value || 'All';
+      const list = appState.businesses.filter(b => dirUni === 'All' || (b.university || 'UNZA') === dirUni);
+
+      if (list.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-full bg-glacier-50 border border-glacier-200 rounded-3xl p-10 text-center space-y-3">
-            <p class="text-lg font-bold text-slatex-900">No businesses registered yet</p>
-            <p class="text-sm text-slatex-600">Click "Create Store" to register a student business and connect a WhatsApp number.</p>
+          <div class="col-span-full bg-glacier-50 dark:bg-abyss-900 border border-glacier-200 dark:border-white/10 rounded-3xl p-10 text-center space-y-3">
+            <p class="text-lg font-bold text-slatex-900 dark:text-white">No student businesses found</p>
+            <p class="text-sm text-slatex-600 dark:text-slate-400">Click "Create Store" to register a Student Business and upload your product thumbnail.</p>
           </div>`;
         return;
       }
 
-      grid.innerHTML = appState.businesses.map(biz => {
+      grid.innerHTML = list.map(biz => {
         const activeCount = (biz.products_count || 0) + (biz.services_count || 0);
         const waNumber = biz.whatsapp_number || biz.phone_number;
+        const uniName = biz.university || 'UNZA';
         const waUrl = buildWhatsAppLink(
           waNumber,
-          `Hi ${biz.business_name}, I found your business on UNZA Exchange and would like to connect.`
+          `Hi ${biz.business_name}, I found your business on Student Business (SB Hub) and would like to connect.`
         );
         return `
-          <div class="tactile-card bg-glacier-50 border border-glacier-200/80 rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-5 min-w-0">
+          <div class="tactile-card bg-glacier-50 dark:bg-abyss-900 border border-glacier-200/80 dark:border-white/10 rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-5 min-w-0">
             <div class="space-y-4">
               <div class="flex items-start justify-between gap-3">
-                <div class="flex items-center gap-3 min-w-0">
-                  <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-abyss-900 text-glacier-300 flex items-center justify-center font-bold text-lg sm:text-xl shrink-0">
-                    ${escapeHtml(biz.business_name.charAt(0))}
-                  </div>
+                <div class="flex items-center gap-3.5 min-w-0">
+                  ${renderBusinessAvatar(biz, 'w-14 h-14 sm:w-16 sm:h-16 text-lg sm:text-xl')}
                   <div class="min-w-0">
-                    <h3 class="text-base sm:text-lg font-bold text-slatex-900 truncate">${escapeHtml(biz.business_name)}</h3>
-                    <p class="text-xs font-medium text-slatex-600 truncate">Owner: ${escapeHtml(biz.owner_name)} • ${escapeHtml(biz.location || 'UNZA Main Campus')}</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="text-base sm:text-lg font-bold text-slatex-900 dark:text-white truncate">${escapeHtml(biz.business_name)}</h3>
+                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#1EC5CD] text-abyss-950 shrink-0">${escapeHtml(uniName)}</span>
+                    </div>
+                    <p class="text-xs font-medium text-slatex-600 dark:text-slate-400 truncate mt-0.5">Owner: ${escapeHtml(biz.owner_name)} • ${escapeHtml(biz.location || uniName)}</p>
                   </div>
                 </div>
-                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white text-abyss-900 border border-glacier-200 shrink-0">
+                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-abyss-950 text-abyss-900 dark:text-glacier-300 border border-glacier-200 dark:border-white/15 shrink-0">
                   ${escapeHtml(biz.category)}
                 </span>
               </div>
 
-              <p class="text-sm text-slatex-600 leading-relaxed">
+              <p class="text-sm text-slatex-600 dark:text-slate-300 leading-relaxed">
                 ${escapeHtml(biz.description || '')}
               </p>
 
               <div class="flex flex-wrap items-center gap-2 text-xs">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-whatsapp-600 border border-whatsapp-500/25 font-semibold">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-abyss-950 text-whatsapp-600 border border-whatsapp-500/25 font-semibold">
                   WhatsApp: ${escapeHtml(waNumber)}
                 </span>
               </div>
             </div>
 
-            <div class="pt-4 border-t border-glacier-200 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-3 text-xs font-medium text-slatex-600">
+            <div class="pt-4 border-t border-glacier-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3 text-xs font-medium text-slatex-600 dark:text-slate-400">
                 <span>${activeCount} Active Listings</span>
                 <span>•</span>
-                <span>${biz.portfolio_count || 0} Portfolio</span>
+                <span>${biz.portfolio_count || 0} Gallery Photos</span>
               </div>
               <div class="flex items-center gap-2">
                 <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full text-xs font-semibold bg-whatsapp-600 hover:bg-whatsapp-500 text-white transition-colors">
                   WhatsApp
                 </a>
-                <button onclick="openBusinessProfile(${biz.id})" class="btn-abyss px-4 py-2.5 rounded-full text-xs font-semibold">
+                <button onclick="openBusinessProfile(${biz.id})" class="btn-abyss dark:bg-glacier-300 dark:text-abyss-950 px-4 py-2.5 rounded-full text-xs font-semibold">
                   View Profile →
                 </button>
               </div>
@@ -1051,20 +1277,22 @@
       }).join('');
     }
 
-    // ---------- BUSINESS PUBLIC PROFILE MODAL ----------
+    // ---------- BUSINESS PUBLIC PROFILE MODAL (WITH DIRECT GALLERY PHOTO UPLOAD FOR OWNER) ----------
     async function openBusinessProfile(businessId) {
       document.getElementById('profile-modal-body').innerHTML = `
-        <div class="py-12 text-center text-sm text-slatex-500">Loading store profile...</div>
+        <div class="py-12 text-center text-sm text-slatex-500 dark:text-slate-400">Loading store profile...</div>
       `;
       openModal('profile-modal');
 
       try {
         const biz = await apiRequest(`/api/businesses/${businessId}`);
-        const fallbackImg = 'https://placehold.co/600x400/071B24/9FE2DC?text=Portfolio+Work';
+        const fallbackImg = 'https://placehold.co/600x400/071B24/9FE2DC?text=Student+Business+Promo';
         const waNumber = biz.whatsapp_number || biz.phone_number;
+        const uniName = biz.university || 'UNZA';
+        const isOwner = appState.myBusinessId === biz.id;
         const waProfileUrl = buildWhatsAppLink(
           waNumber,
-          `Hi ${biz.business_name}, I'm reaching out from your UNZA Exchange store profile.`
+          `Hi ${biz.business_name}, I'm reaching out from your Student Business (SB Hub) store profile.`
         );
 
         const combinedOfferings = [
@@ -1072,25 +1300,52 @@
             type: 'product',
             title: p.title,
             price: p.price_zmw,
-            meta: p.condition
+            meta: p.condition,
+            image_url: p.image_url
           })),
           ...(biz.services || []).map(s => ({
             type: 'service',
             title: s.title,
             price: s.rate_zmw,
-            meta: s.delivery_time
+            meta: s.delivery_time,
+            image_url: s.image_url
           }))
         ];
 
-        document.getElementById('profile-modal-body').innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slatex-200 pr-8">
-            <div class="flex items-center gap-3 sm:gap-4 min-w-0">
-              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-abyss-900 text-glacier-300 flex items-center justify-center font-bold text-xl sm:text-2xl shrink-0">
-                ${escapeHtml(biz.business_name.charAt(0))}
+        const ownerQuickUploadHtml = isOwner
+          ? `
+            <div class="p-4 sm:p-5 rounded-2xl bg-glacier-50 dark:bg-abyss-950 border border-glacier-300/60 dark:border-glacier-300/30 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-abyss-800 dark:text-glacier-300">Store Owner Tools</span>
+                  <h4 class="text-sm font-bold text-slatex-900 dark:text-white">Advertise Faster: Upload Photos from Gallery / Files</h4>
+                </div>
+                <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold bg-abyss-900 dark:bg-glacier-300 text-white dark:text-abyss-950 cursor-pointer hover:opacity-90 shrink-0">
+                  <span>Change Store Thumbnail</span>
+                  <input type="file" accept="image/*" class="hidden" onchange="handleQuickThumbnailUpload(event, ${biz.id})" />
+                </label>
               </div>
+              <form onsubmit="handleQuickProfilePhotoUpload(event, ${biz.id})" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+                <input required type="text" id="quick-ad-title" placeholder="Caption (e.g., Fresh Stock Available)" class="sm:col-span-5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-abyss-900 text-xs text-slatex-900 dark:text-white border border-glacier-200 dark:border-white/15 focus:outline-none" />
+                <input required type="file" id="quick-ad-file" accept="image/*" class="sm:col-span-4 text-xs text-slatex-600 dark:text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-glacier-200 file:text-abyss-950 cursor-pointer" />
+                <button type="submit" id="quick-ad-btn" class="sm:col-span-3 px-4 py-2.5 rounded-full text-xs font-semibold bg-whatsapp-600 hover:bg-whatsapp-500 text-white transition-colors">
+                  Post Photo
+                </button>
+              </form>
+            </div>
+          `
+          : '';
+
+        document.getElementById('profile-modal-body').innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slatex-200 dark:border-white/10 pr-8">
+            <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+              ${renderBusinessAvatar(biz, 'w-16 h-16 sm:w-20 sm:h-20 text-xl sm:text-2xl')}
               <div class="min-w-0">
-                <h3 class="text-xl sm:text-2xl font-bold text-slatex-900 break-words">${escapeHtml(biz.business_name)}</h3>
-                <p class="text-xs sm:text-sm text-slatex-500 mt-1">Owner: <strong class="text-slatex-900">${escapeHtml(biz.owner_name)}</strong> • ${escapeHtml(biz.location || 'UNZA Main Campus')}</p>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-xl sm:text-2xl font-bold text-slatex-900 dark:text-white break-words">${escapeHtml(biz.business_name)}</h3>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#1EC5CD] text-abyss-950">${escapeHtml(uniName)}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slatex-500 dark:text-slate-400 mt-1">Owner: <strong class="text-slatex-900 dark:text-white">${escapeHtml(biz.owner_name)}</strong> • ${escapeHtml(biz.location || uniName)}</p>
                 <div class="flex flex-wrap items-center gap-2 mt-2">
                   <span class="text-xs font-semibold text-whatsapp-600">WhatsApp: ${escapeHtml(waNumber)}</span>
                   <span class="text-xs text-slatex-400">• Call: ${escapeHtml(biz.phone_number)}</span>
@@ -1102,19 +1357,21 @@
             </a>
           </div>
 
-          <p class="text-sm text-slatex-600 leading-relaxed">${escapeHtml(biz.description || '')}</p>
+          <p class="text-sm text-slatex-600 dark:text-slate-300 leading-relaxed">${escapeHtml(biz.description || '')}</p>
+
+          ${ownerQuickUploadHtml}
 
           <div class="space-y-3">
-            <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-slatex-500">Portfolio &amp; Past Work (${(biz.portfolio || []).length})</h4>
+            <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-slatex-500 dark:text-glacier-300">Ad Gallery &amp; Past Work (${(biz.portfolio || []).length})</h4>
             ${(biz.portfolio || []).length === 0
-              ? `<p class="text-xs text-slatex-500">No portfolio projects added yet.</p>`
+              ? `<p class="text-xs text-slatex-500 dark:text-slate-400">No gallery photos uploaded yet.</p>`
               : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   ${biz.portfolio.map(p => `
-                    <div class="rounded-2xl bg-glacier-50 border border-glacier-200 overflow-hidden">
-                      <img src="${escapeHtml(p.image_url || fallbackImg)}" onerror="this.src='${fallbackImg}'" alt="${escapeHtml(p.title)}" class="w-full h-36 object-cover" />
+                    <div class="rounded-2xl bg-glacier-50 dark:bg-abyss-950 border border-glacier-200 dark:border-white/10 overflow-hidden">
+                      <img src="${escapeHtml(p.image_url || fallbackImg)}" onerror="this.src='${fallbackImg}'" alt="${escapeHtml(p.title)}" class="w-full h-44 object-cover" />
                       <div class="p-4">
-                        <h5 class="font-bold text-sm text-slatex-900">${escapeHtml(p.title)}</h5>
-                        <p class="text-xs text-slatex-600 mt-1">${escapeHtml(p.description)}</p>
+                        <h5 class="font-bold text-sm text-slatex-900 dark:text-white">${escapeHtml(p.title)}</h5>
+                        <p class="text-xs text-slatex-600 dark:text-slate-400 mt-1">${escapeHtml(p.description)}</p>
                       </div>
                     </div>
                   `).join('')}
@@ -1123,21 +1380,24 @@
           </div>
 
           <div class="space-y-3">
-            <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-slatex-500">Products &amp; Services (${combinedOfferings.length})</h4>
+            <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-slatex-500 dark:text-glacier-300">Products &amp; Services (${combinedOfferings.length})</h4>
             ${combinedOfferings.length === 0
-              ? `<p class="text-xs text-slatex-500">No active listings for this business yet.</p>`
+              ? `<p class="text-xs text-slatex-500 dark:text-slate-400">No active listings for this business yet.</p>`
               : `<div class="space-y-2.5">
                   ${combinedOfferings.map(item => {
                     const itemWaUrl = buildWhatsAppLink(
                       waNumber,
-                      `Hi ${biz.business_name}, I'd like to order/book "${item.title}" (ZMW ${Number(item.price).toLocaleString()}) listed on UNZA Exchange.`
+                      `Hi ${biz.business_name}, I'd like to order/book "${item.title}" (ZMW ${Number(item.price).toLocaleString()}) listed on Student Business (SB Hub).`
                     );
                     return `
-                    <div class="p-4 rounded-2xl bg-glacier-50 border border-glacier-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div class="min-w-0">
-                        <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${item.type === 'product' ? 'bg-abyss-900 text-glacier-300' : 'bg-glacier-300 text-abyss-950'}">${item.type}</span>
-                        <h5 class="font-bold text-sm text-slatex-900 mt-1">${escapeHtml(item.title)}</h5>
-                        <p class="text-xs text-slatex-600">ZMW ${Number(item.price).toLocaleString()} • ${escapeHtml(item.meta || '')}</p>
+                    <div class="p-4 rounded-2xl bg-glacier-50 dark:bg-abyss-950 border border-glacier-200 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div class="flex items-center gap-3 min-w-0">
+                        ${item.image_url ? `<img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.title)}" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-glacier-200 dark:border-white/10" />` : ''}
+                        <div class="min-w-0">
+                          <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${item.type === 'product' ? 'bg-abyss-900 text-glacier-300' : 'bg-glacier-300 text-abyss-950'}">${item.type}</span>
+                          <h5 class="font-bold text-sm text-slatex-900 dark:text-white mt-1 truncate">${escapeHtml(item.title)}</h5>
+                          <p class="text-xs text-slatex-600 dark:text-slate-400">ZMW ${Number(item.price).toLocaleString()} • ${escapeHtml(item.meta || '')}</p>
+                        </div>
                       </div>
                       <a href="${itemWaUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full text-xs font-semibold bg-whatsapp-600 hover:bg-whatsapp-500 text-white text-center shrink-0 transition-colors">
                         Order on WhatsApp
@@ -1155,6 +1415,54 @@
       }
     }
 
+    async function handleQuickThumbnailUpload(event, businessId) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file, 480, 0.82);
+        await apiRequest(`/api/businesses/${businessId}/thumbnail`, {
+          method: 'PATCH',
+          body: JSON.stringify({ thumbnail_url: compressed })
+        });
+        showToast('Store profile thumbnail updated!', 'success');
+        await syncAllData();
+        openBusinessProfile(businessId);
+      } catch (err) {
+        showToast(err.message || 'Could not update thumbnail.', 'error');
+      }
+    }
+
+    async function handleQuickProfilePhotoUpload(event, businessId) {
+      event.preventDefault();
+      const titleInput = document.getElementById('quick-ad-title');
+      const fileInput = document.getElementById('quick-ad-file');
+      const btn = document.getElementById('quick-ad-btn');
+      const file = fileInput.files?.[0];
+      if (!file) {
+        showToast('Please select a photo from your gallery or files.', 'error');
+        return;
+      }
+      btn.disabled = true;
+      try {
+        const compressed = await compressImageFile(file, 900, 0.78);
+        await apiRequest(`/api/businesses/${businessId}/portfolio`, {
+          method: 'POST',
+          body: JSON.stringify({
+            title: titleInput.value.trim(),
+            description: 'Uploaded from store gallery',
+            image_url: compressed
+          })
+        });
+        showToast('Photo posted to your store gallery!', 'success');
+        await syncAllData();
+        openBusinessProfile(businessId);
+      } catch (err) {
+        showToast(err.message || 'Failed to upload photo.', 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
     // ---------- MY BUSINESS DASHBOARD ----------
     function renderDashboard() {
       const container = document.getElementById('dashboard-content');
@@ -1162,20 +1470,20 @@
 
       if (!myBiz) {
         const switchOptions = appState.businesses.length > 0
-          ? `<div class="pt-4 border-t border-glacier-200 space-y-2">
-              <p class="text-xs text-slatex-600">Already registered a store? Select it to manage:</p>
-              <select onchange="selectMyBusiness(this.value)" class="w-full px-4 py-3 rounded-full bg-white text-xs font-semibold text-slatex-900 border border-glacier-200">
+          ? `<div class="pt-4 border-t border-glacier-200 dark:border-white/10 space-y-2">
+              <p class="text-xs text-slatex-600 dark:text-slate-400">Already registered a store? Select it to manage:</p>
+              <select onchange="selectMyBusiness(this.value)" class="w-full px-4 py-3 rounded-full bg-white dark:bg-abyss-950 text-xs font-semibold text-slatex-900 dark:text-white border border-glacier-200 dark:border-white/15">
                 <option value="">Choose your registered store...</option>
-                ${appState.businesses.map(b => `<option value="${b.id}">${escapeHtml(b.business_name)}</option>`).join('')}
+                ${appState.businesses.map(b => `<option value="${b.id}">${escapeHtml(b.business_name)} (${escapeHtml(b.university || 'UNZA')})</option>`).join('')}
               </select>
             </div>`
           : '';
 
         container.innerHTML = `
-          <div class="bg-glacier-50 border border-glacier-200 rounded-3xl p-8 sm:p-10 text-center max-w-xl mx-auto space-y-4">
-            <h2 class="text-2xl font-bold text-slatex-900">Launch Your Student Storefront</h2>
-            <p class="text-sm text-slatex-600">Register your business profile to showcase products, services, portfolio work, and your WhatsApp business contact.</p>
-            <button onclick="openRegisterModal()" class="btn-abyss px-6 py-3.5 rounded-full text-sm font-semibold">Register Business Now</button>
+          <div class="bg-glacier-50 dark:bg-abyss-900 border border-glacier-200 dark:border-white/10 rounded-3xl p-8 sm:p-10 text-center max-w-xl mx-auto space-y-4">
+            <h2 class="text-2xl font-bold text-slatex-900 dark:text-white">Launch Your Student Business Storefront</h2>
+            <p class="text-sm text-slatex-600 dark:text-slate-300">Register your business profile across UNZA, UNILUS, NIPA, LMMU, CBU, NRDC, APEX, or Mulungushi University to upload product thumbnails, gallery ads, and your WhatsApp contact.</p>
+            <button onclick="openRegisterModal()" class="btn-abyss dark:bg-glacier-300 dark:text-abyss-950 px-6 py-3.5 rounded-full text-sm font-semibold">Register Business Now</button>
             ${switchOptions}
           </div>`;
         return;
@@ -1185,56 +1493,82 @@
       const myServices = (myBiz.services || []).map(s => ({ ...s, type: 'service', price: s.rate_zmw }));
       const myListings = [...myProducts, ...myServices];
       const currentWa = myBiz.whatsapp_number || myBiz.phone_number || '';
+      const uniName = myBiz.university || 'UNZA';
 
       container.innerHTML = `
         <div class="space-y-8 w-full min-w-0">
           <div class="novara-hero-surface rounded-3xl p-6 sm:p-8 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div class="space-y-2 min-w-0">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-glacier-300 text-xs font-semibold">
-                Active Storefront • ${escapeHtml(myBiz.category)}
+            <div class="flex items-start sm:items-center gap-4 min-w-0">
+              ${renderBusinessAvatar(myBiz, 'w-16 h-16 sm:w-20 sm:h-20 text-2xl')}
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-white/10 text-glacier-300 text-xs font-semibold">
+                    ${escapeHtml(myBiz.category)}
+                  </span>
+                  <span class="px-3 py-1 rounded-full bg-[#1EC5CD] text-abyss-950 text-xs font-bold">
+                    ${escapeHtml(uniName)}
+                  </span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white break-words">${escapeHtml(myBiz.business_name)}</h2>
+                <p class="text-sm text-slate-300">${escapeHtml(myBiz.description || '')}</p>
+                <p class="text-xs font-medium text-slate-300">Owner: ${escapeHtml(myBiz.owner_name)} • WhatsApp: <span class="text-glacier-300 font-semibold">${escapeHtml(currentWa)}</span></p>
               </div>
-              <h2 class="text-2xl sm:text-3xl font-bold text-white break-words">${escapeHtml(myBiz.business_name)}</h2>
-              <p class="text-sm text-slate-300">${escapeHtml(myBiz.description || '')}</p>
-              <p class="text-xs font-medium text-slate-300">Owner: ${escapeHtml(myBiz.owner_name)} • WhatsApp: <span class="text-glacier-300 font-semibold">${escapeHtml(currentWa)}</span> • ${escapeHtml(myBiz.location || 'UNZA Main Campus')}</p>
             </div>
             <div class="flex flex-wrap gap-2.5 shrink-0">
               <button onclick="openListingModal('product')" class="btn-mint px-4 sm:px-5 py-3 rounded-full text-xs font-semibold">+ Add Product</button>
               <button onclick="openListingModal('service')" class="px-4 sm:px-5 py-3 rounded-full text-xs font-semibold bg-white text-abyss-950 hover:bg-glacier-100 transition-colors">+ Add Service</button>
-              <button onclick="openListingModal('portfolio')" class="px-4 sm:px-5 py-3 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/20 hover:bg-white/15 transition-colors">+ Add Portfolio</button>
+              <button onclick="openListingModal('portfolio')" class="px-4 sm:px-5 py-3 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/20 hover:bg-white/15 transition-colors">+ Upload Ad Photo</button>
+              <button onclick="openBusinessProfile(${myBiz.id})" class="px-4 sm:px-5 py-3 rounded-full text-xs font-semibold bg-[#1EC5CD] text-abyss-950 hover:opacity-90 transition-opacity">Open Public Profile</button>
             </div>
           </div>
 
-          <!-- WhatsApp Business Connection Card -->
-          <div class="bg-glacier-50 border border-glacier-200 rounded-3xl p-5 sm:p-6">
-            <form onsubmit="handleUpdateWhatsApp(event)" class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div class="space-y-1 flex-1 min-w-0">
-                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-whatsapp-600">WhatsApp Business Connect</span>
-                <h3 class="text-base sm:text-lg font-bold text-slatex-900">Connected WhatsApp Number for Transactions</h3>
-                <p class="text-xs text-slatex-600">Buyers tapping "WhatsApp" on your products, services, or store profile will message this number directly.</p>
+          <!-- Store Profile Thumbnail & WhatsApp Connection Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="bg-glacier-50 dark:bg-abyss-900 border border-glacier-200 dark:border-white/10 rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+              <div class="space-y-1">
+                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-abyss-800 dark:text-glacier-300">Store Profile Thumbnail</span>
+                <h3 class="text-base sm:text-lg font-bold text-slatex-900 dark:text-white">Showcase What You Sell on Your Profile</h3>
+                <p class="text-xs text-slatex-600 dark:text-slate-400">Upload a clear thumbnail photo of your signature product or brand from your gallery or files.</p>
               </div>
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto">
-                <input required type="tel" id="dashboard-whatsapp-input" value="${escapeHtml(currentWa)}" placeholder="+260 97X XXX XXX" class="px-4 py-3 rounded-full bg-white text-sm text-slatex-900 border border-glacier-200 focus:border-whatsapp-600 focus:outline-none" />
-                <button type="submit" class="px-5 py-3 rounded-full text-xs font-semibold bg-whatsapp-600 hover:bg-whatsapp-500 text-white transition-colors whitespace-nowrap">
-                  Save WhatsApp
-                </button>
+              <div class="flex items-center gap-3">
+                <input type="file" accept="image/*" onchange="handleQuickThumbnailUpload(event, ${myBiz.id})" class="block w-full text-xs text-slatex-600 dark:text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-abyss-900 file:text-white dark:file:bg-glacier-300 dark:file:text-abyss-950 cursor-pointer" />
               </div>
-            </form>
+            </div>
+
+            <div class="bg-glacier-50 dark:bg-abyss-900 border border-glacier-200 dark:border-white/10 rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+              <form onsubmit="handleUpdateWhatsApp(event)" class="space-y-3">
+                <div class="space-y-1">
+                  <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-whatsapp-600">WhatsApp Business Connect</span>
+                  <h3 class="text-base sm:text-lg font-bold text-slatex-900 dark:text-white">Connected WhatsApp Number</h3>
+                  <p class="text-xs text-slatex-600 dark:text-slate-400">Buyers tapping "WhatsApp" on your listings will message this number directly.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                  <input required type="tel" id="dashboard-whatsapp-input" value="${escapeHtml(currentWa)}" placeholder="+260 97X XXX XXX" class="flex-1 px-4 py-2.5 rounded-full bg-white dark:bg-abyss-950 text-sm text-slatex-900 dark:text-white border border-glacier-200 dark:border-white/15 focus:border-whatsapp-600 focus:outline-none" />
+                  <button type="submit" class="px-5 py-2.5 rounded-full text-xs font-semibold bg-whatsapp-600 hover:bg-whatsapp-500 text-white transition-colors whitespace-nowrap">
+                    Save WhatsApp
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
 
           <!-- Active Store Listings Management -->
           <div class="space-y-4">
-            <h3 class="text-lg sm:text-xl font-bold text-slatex-900">Your Active Listings (${myListings.length})</h3>
+            <h3 class="text-lg sm:text-xl font-bold text-slatex-900 dark:text-white">Your Active Listings (${myListings.length})</h3>
             ${myListings.length === 0
-              ? `<p class="text-xs text-slatex-500">No products or services listed yet. Use "+ Add Product" or "+ Add Service" above.</p>`
+              ? `<p class="text-xs text-slatex-500 dark:text-slate-400">No products or services listed yet. Use "+ Add Product" or "+ Add Service" above.</p>`
               : `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                   ${myListings.map(item => `
-                    <div class="bg-white border border-slatex-200 rounded-3xl p-5 flex items-center justify-between gap-4 shadow-card-soft min-w-0">
-                      <div class="space-y-1 min-w-0">
-                        <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${item.type === 'product' ? 'bg-abyss-900 text-glacier-300' : 'bg-glacier-300 text-abyss-950'}">${item.type}</span>
-                        <h4 class="font-bold text-sm sm:text-base text-slatex-900 truncate">${escapeHtml(item.title)}</h4>
-                        <p class="text-xs font-medium text-slatex-500">ZMW ${Number(item.price).toLocaleString()} • ${escapeHtml(item.category || '')}</p>
+                    <div class="bg-white dark:bg-abyss-900 border border-slatex-200 dark:border-white/10 rounded-3xl p-5 flex items-center justify-between gap-4 shadow-card-soft min-w-0">
+                      <div class="flex items-center gap-3 min-w-0">
+                        ${item.image_url ? `<img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.title)}" class="w-12 h-12 rounded-xl object-cover shrink-0" />` : ''}
+                        <div class="space-y-1 min-w-0">
+                          <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${item.type === 'product' ? 'bg-abyss-900 text-glacier-300' : 'bg-glacier-300 text-abyss-950'}">${item.type}</span>
+                          <h4 class="font-bold text-sm sm:text-base text-slatex-900 dark:text-white truncate">${escapeHtml(item.title)}</h4>
+                          <p class="text-xs font-medium text-slatex-500 dark:text-slate-400">ZMW ${Number(item.price).toLocaleString()} • ${escapeHtml(item.category || '')}</p>
+                        </div>
                       </div>
-                      <button onclick="deleteListing('${item.type}', ${item.id})" class="px-3.5 py-2 rounded-full text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 shrink-0">
+                      <button onclick="deleteListing('${item.type}', ${item.id})" class="px-3.5 py-2 rounded-full text-xs font-semibold bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-800 hover:bg-rose-100 shrink-0">
                         Remove
                       </button>
                     </div>
@@ -1243,16 +1577,19 @@
             }
           </div>
 
-          <!-- Portfolio Showcase Management -->
+          <!-- Ad Gallery & Portfolio Showcase Management -->
           <div class="space-y-4">
-            <h3 class="text-lg sm:text-xl font-bold text-slatex-900">Your Portfolio Showcase (${(myBiz.portfolio || []).length})</h3>
+            <h3 class="text-lg sm:text-xl font-bold text-slatex-900 dark:text-white">Your Ad Gallery &amp; Portfolio (${(myBiz.portfolio || []).length})</h3>
             ${(myBiz.portfolio || []).length === 0
-              ? `<p class="text-xs text-slatex-500">No portfolio projects added yet.</p>`
+              ? `<p class="text-xs text-slatex-500 dark:text-slate-400">No gallery photos uploaded yet. Upload photos from your gallery to advertise your work.</p>`
               : `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                   ${myBiz.portfolio.map(p => `
-                    <div class="bg-glacier-50 border border-glacier-200 rounded-3xl p-5 space-y-2">
-                      <h4 class="font-bold text-sm sm:text-base text-slatex-900">${escapeHtml(p.title)}</h4>
-                      <p class="text-xs text-slatex-600">${escapeHtml(p.description)}</p>
+                    <div class="bg-glacier-50 dark:bg-abyss-900 border border-glacier-200 dark:border-white/10 rounded-3xl overflow-hidden flex flex-col">
+                      ${p.image_url ? `<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.title)}" class="w-full h-40 object-cover" />` : ''}
+                      <div class="p-5 space-y-1">
+                        <h4 class="font-bold text-sm sm:text-base text-slatex-900 dark:text-white">${escapeHtml(p.title)}</h4>
+                        <p class="text-xs text-slatex-600 dark:text-slate-400">${escapeHtml(p.description)}</p>
+                      </div>
                     </div>
                   `).join('')}
                 </div>`
@@ -1296,19 +1633,25 @@
       const submitBtn = document.getElementById('reg-submit-btn');
       submitBtn.disabled = true;
 
-      const phoneVal = document.getElementById('reg-phone').value.trim();
-      const waVal = document.getElementById('reg-whatsapp').value.trim() || phoneVal;
-      const payload = {
-        business_name: document.getElementById('reg-biz-name').value.trim(),
-        owner_name: document.getElementById('reg-owner-name').value.trim(),
-        category: document.getElementById('reg-category').value,
-        phone_number: phoneVal,
-        whatsapp_number: waVal,
-        location: document.getElementById('reg-location').value.trim() || 'UNZA Main Campus',
-        description: document.getElementById('reg-desc').value.trim()
-      };
-
       try {
+        const thumbFile = document.getElementById('reg-thumb-file').files?.[0];
+        const thumbnailUrl = thumbFile ? await compressImageFile(thumbFile, 480, 0.82) : null;
+
+        const phoneVal = document.getElementById('reg-phone').value.trim();
+        const waVal = document.getElementById('reg-whatsapp').value.trim() || phoneVal;
+        const universityVal = document.getElementById('reg-university').value;
+        const payload = {
+          business_name: document.getElementById('reg-biz-name').value.trim(),
+          owner_name: document.getElementById('reg-owner-name').value.trim(),
+          university: universityVal,
+          category: document.getElementById('reg-category').value,
+          phone_number: phoneVal,
+          whatsapp_number: waVal,
+          location: document.getElementById('reg-location').value.trim() || universityVal,
+          description: document.getElementById('reg-desc').value.trim(),
+          thumbnail_url: thumbnailUrl
+        };
+
         const res = await apiRequest('/api/businesses', {
           method: 'POST',
           body: JSON.stringify(payload)
@@ -1316,6 +1659,7 @@
         appState.myBusinessId = res.business_id;
         localStorage.setItem(MY_BIZ_KEY, String(res.business_id));
         document.getElementById('register-business-form').reset();
+        document.getElementById('reg-thumb-preview-wrap').innerHTML = '<span>SB</span>';
         closeModal('register-modal');
         showToast(`Store "${payload.business_name}" is now live!`, 'success');
         await syncAllData();
@@ -1342,15 +1686,15 @@
       ['product', 'service', 'portfolio'].forEach(m => {
         const tab = document.getElementById(`tab-mode-${m}`);
         tab.className = m === mode
-          ? 'flex-1 py-2 px-2 rounded-full text-xs font-semibold bg-abyss-900 text-white shadow-sm truncate'
-          : 'flex-1 py-2 px-2 rounded-full text-xs font-semibold text-slatex-600 truncate';
+          ? 'flex-1 py-2 px-2 rounded-full text-xs font-semibold bg-abyss-900 dark:bg-glacier-300 text-white dark:text-abyss-950 shadow-sm truncate'
+          : 'flex-1 py-2 px-2 rounded-full text-xs font-semibold text-slatex-600 dark:text-slate-300 truncate';
       });
 
       if (mode === 'portfolio') {
         priceRow.classList.add('hidden');
         catWrap.classList.add('hidden');
         priceInput.required = false;
-        titleEl.textContent = 'Add Portfolio Case Study';
+        titleEl.textContent = 'Upload Ad Photo / Portfolio Work';
       } else {
         priceRow.classList.remove('hidden');
         catWrap.classList.remove('hidden');
@@ -1369,22 +1713,27 @@
       const submitBtn = document.getElementById('listing-submit-btn');
       submitBtn.disabled = true;
 
-      const mode = document.getElementById('listing-mode').value;
-      const title = document.getElementById('item-title').value.trim();
-      const description = document.getElementById('item-desc').value.trim();
-      const imageUrl = document.getElementById('item-image').value.trim() || null;
-
       try {
+        const mode = document.getElementById('listing-mode').value;
+        const title = document.getElementById('item-title').value.trim();
+        const description = document.getElementById('item-desc').value.trim();
+
+        const fileInput = document.getElementById('item-image-file');
+        const selectedFile = fileInput?.files?.[0];
+        const uploadedDataUrl = selectedFile ? await compressImageFile(selectedFile, 900, 0.78) : null;
+        const urlFieldVal = document.getElementById('item-image').value.trim() || null;
+        const finalImage = uploadedDataUrl || urlFieldVal;
+
         if (mode === 'portfolio') {
           await apiRequest(`/api/businesses/${appState.myBusinessId}/portfolio`, {
             method: 'POST',
             body: JSON.stringify({
               title,
               description,
-              image_url: imageUrl
+              image_url: finalImage
             })
           });
-          showToast('Portfolio project added to your profile!', 'success');
+          showToast('Ad photo added to your store gallery!', 'success');
         } else if (mode === 'product') {
           await apiRequest(`/api/businesses/${appState.myBusinessId}/products`, {
             method: 'POST',
@@ -1394,10 +1743,10 @@
               condition: document.getElementById('item-meta').value.trim() || 'Available',
               category: document.getElementById('item-category').value,
               description,
-              image_url: imageUrl
+              image_url: finalImage
             })
           });
-          showToast('Product published to UNZA Exchange!', 'success');
+          showToast('Product published to Student Business (SB)!', 'success');
         } else {
           await apiRequest(`/api/businesses/${appState.myBusinessId}/services`, {
             method: 'POST',
@@ -1407,13 +1756,15 @@
               category: document.getElementById('item-category').value,
               description,
               delivery_time: document.getElementById('item-meta').value.trim() || 'On Demand',
-              image_url: imageUrl
+              image_url: finalImage
             })
           });
-          showToast('Service published to UNZA Exchange!', 'success');
+          showToast('Service published to Student Business (SB)!', 'success');
         }
 
         document.getElementById('create-listing-form').reset();
+        document.getElementById('item-image-preview').classList.add('hidden');
+        document.getElementById('item-image-preview-img').src = '';
         closeModal('listing-modal');
         await syncAllData();
       } catch (err) {
@@ -1463,6 +1814,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
       syncAllData();
     });
   </script>

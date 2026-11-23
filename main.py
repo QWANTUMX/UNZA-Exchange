@@ -4,6 +4,7 @@ from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
+from sqlalchemy import inspect, text
 from sqlalchemy.orm import Session
 
 import models
@@ -11,9 +12,32 @@ from database import SessionLocal, engine
 
 models.Base.metadata.create_all(bind=engine)
 
+
+def ensure_schema_columns():
+    """Safely add new columns to existing PostgreSQL/SQLite tables without dropping data."""
+    inspector = inspect(engine)
+    if "business_profiles" in inspector.get_table_names():
+        existing_cols = {col["name"] for col in inspector.get_columns("business_profiles")}
+        with engine.begin() as conn:
+            if "university" not in existing_cols:
+                conn.execute(
+                    text(
+                        "ALTER TABLE business_profiles ADD COLUMN university VARCHAR(100) DEFAULT 'UNZA'"
+                    )
+                )
+            if "thumbnail_url" not in existing_cols:
+                conn.execute(
+                    text(
+                        "ALTER TABLE business_profiles ADD COLUMN thumbnail_url TEXT"
+                    )
+                )
+
+
+ensure_schema_columns()
+
 BASE_DIR = Path(__file__).resolve().parent
 
-app = FastAPI(title="UNZA Exchange Backend", version="2.1.0")
+app = FastAPI(title="Student Business (SB Hub) Backend", version="3.0.0")
 
 # Configure CORS via ALLOWED_ORIGINS env var in production (comma-separated)
 raw_origins = os.getenv("ALLOWED_ORIGINS", "*")
@@ -43,15 +67,21 @@ def get_db():
 class BusinessCreate(BaseModel):
     business_name: str
     owner_name: str
+    university: str | None = "UNZA"
     category: str
     description: str | None = None
     phone_number: str
     whatsapp_number: str | None = None
-    location: str | None = "UNZA Main Campus"
+    location: str | None = "Main Campus"
+    thumbnail_url: str | None = None
 
 
 class WhatsAppUpdate(BaseModel):
     whatsapp_number: str
+
+
+class ThumbnailUpdate(BaseModel):
+    thumbnail_url: str
 
 
 class ProductCreate(BaseModel):
@@ -66,7 +96,7 @@ class ProductCreate(BaseModel):
 class ServiceCreate(BaseModel):
     title: str
     rate_zmw: float = Field(gt=0)
-    category: str | None = "Tutoring"
+    category: str | None = "Other"
     description: str
     delivery_time: str
     image_url: str | None = None
@@ -132,6 +162,24 @@ def update_business_whatsapp(
     }
 
 
+@app.patch("/api/businesses/{business_id}/thumbnail")
+def update_business_thumbnail(
+    business_id: int, payload: ThumbnailUpdate, db: Session = Depends(get_db)
+):
+    biz = db.query(models.BusinessProfile).filter_by(id=business_id).first()
+    if not biz:
+        raise HTTPException(status_code=404, detail="Business not found.")
+
+    biz.thumbnail_url = payload.thumbnail_url.strip()
+    db.commit()
+    db.refresh(biz)
+    return {
+        "message": "Store thumbnail updated",
+        "business_id": biz.id,
+        "thumbnail_url": biz.thumbnail_url,
+    }
+
+
 @app.get("/api/businesses")
 def list_businesses(db: Session = Depends(get_db)):
     businesses = db.query(models.BusinessProfile).all()
@@ -140,11 +188,13 @@ def list_businesses(db: Session = Depends(get_db)):
             "id": b.id,
             "business_name": b.business_name,
             "owner_name": b.owner_name,
+            "university": b.university or "UNZA",
             "category": b.category,
             "description": b.description,
             "phone_number": b.phone_number,
             "whatsapp_number": b.whatsapp_number,
             "location": b.location,
+            "thumbnail_url": b.thumbnail_url,
             "products_count": len(b.products),
             "services_count": len(b.services),
             "portfolio_count": len(b.portfolio),
@@ -163,11 +213,13 @@ def get_business_profile(business_id: int, db: Session = Depends(get_db)):
         "id": biz.id,
         "business_name": biz.business_name,
         "owner_name": biz.owner_name,
+        "university": biz.university or "UNZA",
         "category": biz.category,
         "description": biz.description,
         "phone_number": biz.phone_number,
         "whatsapp_number": biz.whatsapp_number,
         "location": biz.location,
+        "thumbnail_url": biz.thumbnail_url,
         "products": [
             {
                 "id": p.id,
@@ -227,6 +279,8 @@ def list_products(db: Session = Depends(get_db)):
             "id": p.id,
             "business_id": p.business_id,
             "business_name": p.business.business_name if p.business else None,
+            "business_thumbnail": p.business.thumbnail_url if p.business else None,
+            "university": (p.business.university or "UNZA") if p.business else "UNZA",
             "whatsapp_number": p.business.whatsapp_number if p.business else None,
             "title": p.title,
             "price_zmw": p.price_zmw,
@@ -272,6 +326,8 @@ def list_services(db: Session = Depends(get_db)):
             "id": s.id,
             "business_id": s.business_id,
             "business_name": s.business.business_name if s.business else None,
+            "business_thumbnail": s.business.thumbnail_url if s.business else None,
+            "university": (s.business.university or "UNZA") if s.business else "UNZA",
             "whatsapp_number": s.business.whatsapp_number if s.business else None,
             "title": s.title,
             "rate_zmw": s.rate_zmw,
