@@ -5,10 +5,27 @@ from sqlalchemy.orm import declarative_base, relationship
 Base = declarative_base()
 
 
+class User(Base):
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True, index=True)
+    full_name = Column(String(120), nullable=False)
+    email = Column(String(255), unique=True, index=True, nullable=False)
+    password_hash = Column(String(255), nullable=True)  # Nullable for Google-only accounts
+    account_type = Column(String(20), nullable=False, default="normal")  # "normal" or "business"
+    university = Column(String(100), default="UNZA", nullable=True)
+    google_sub = Column(String(255), unique=True, index=True, nullable=True)
+    avatar_url = Column(Text, nullable=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+    businesses = relationship("BusinessProfile", back_populates="owner_user")
+
+
 class BusinessProfile(Base):
     __tablename__ = "business_profiles"
 
     id = Column(Integer, primary_key=True, index=True)
+    owner_user_id = Column(Integer, ForeignKey("users.id"), nullable=True, index=True)
     business_name = Column(String(150), unique=True, index=True, nullable=False)
     owner_name = Column(String(100), nullable=False)
     university = Column(String(100), default="UNZA", nullable=True)
@@ -19,6 +36,8 @@ class BusinessProfile(Base):
     location = Column(String(100), default="Main Campus", nullable=True)
     thumbnail_url = Column(Text, nullable=True)
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+    owner_user = relationship("User", back_populates="businesses")
 
     products = relationship(
         "Product", back_populates="business", cascade="all, delete-orphan"

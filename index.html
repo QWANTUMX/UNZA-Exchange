@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -138,7 +139,146 @@
 <body class="min-h-screen w-full flex flex-col antialiased bg-white dark:bg-abyss-950 text-slatex-900 dark:text-slate-100 selection:bg-glacier-300 selection:text-abyss-950 transition-colors duration-200">
 
   <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 flex flex-col gap-3 sm:max-w-sm pointer-events-none"></div>
+  <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-[70] flex flex-col gap-3 sm:max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== AUTH GATE: SIGN IN / CREATE PROFILE ==================== -->
+  <div id="auth-gate" class="novara-hero-surface fixed inset-0 z-[55] flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-panel rounded-3xl w-full max-w-md shadow-hero-glass p-6 sm:p-8 text-white space-y-6 my-auto">
+      <!-- Existing SB Hub Brand Mark -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-[#1EC5CD] border border-white/25 flex items-center justify-center shrink-0 shadow-md overflow-hidden">
+          <svg class="w-10 h-10" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="120" rx="22" fill="#1EC5CD"/>
+            <path d="M22 46C28 24 49 12 72 16C84 18 94 25 100 35L108 30L103 52L81 47L89 42C84 35 77 30 68 29C52 26 37 35 33 50L22 46Z" fill="#FFFFFF" stroke="#1049D8" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M35 42C40 29 53 21 67 23" stroke="#1049D8" stroke-width="2" stroke-linecap="round"/>
+            <path d="M98 74C92 96 71 108 48 104C36 102 26 95 20 85L12 90L17 68L39 73L31 78C36 85 43 90 52 91C68 94 83 85 87 70L98 74Z" fill="#FFFFFF" stroke="#1049D8" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M85 78C80 91 67 99 53 97" stroke="#1049D8" stroke-width="2" stroke-linecap="round"/>
+            <text x="60" y="65" text-anchor="middle" fill="#051922" font-family="Inter, sans-serif" font-weight="800" font-size="18" letter-spacing="-0.5">SB Hub</text>
+          </svg>
+        </div>
+        <div>
+          <span class="font-bold text-lg tracking-tight text-white block leading-none">Student Business (SB)</span>
+          <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-glacier-300/90 block mt-1">Sign in to continue</span>
+        </div>
+      </div>
+
+      <!-- Mode Switcher (Sign In / Create Account) -->
+      <div id="auth-tabs" class="flex gap-1.5 p-1 rounded-full bg-abyss-950/60 border border-white/15">
+        <button type="button" onclick="setAuthMode('login')" id="auth-tab-login" class="flex-1 py-2 px-3 rounded-full text-xs font-semibold bg-glacier-300 text-abyss-950 transition-all">
+          Sign In
+        </button>
+        <button type="button" onclick="setAuthMode('register')" id="auth-tab-register" class="flex-1 py-2 px-3 rounded-full text-xs font-semibold text-slate-300 hover:text-white transition-all">
+          Create Account
+        </button>
+      </div>
+
+      <!-- Email Sign In Form -->
+      <form id="auth-login-form" onsubmit="handleEmailLogin(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-200 mb-1.5">Email Address</label>
+          <input required type="email" id="login-email" placeholder="you@university.edu.zm" class="w-full px-4 py-3 rounded-2xl bg-abyss-950/70 text-sm text-white placeholder-slate-400 border border-white/20 focus:border-glacier-300 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-200 mb-1.5">Password</label>
+          <input required type="password" id="login-password" placeholder="Enter your password" class="w-full px-4 py-3 rounded-2xl bg-abyss-950/70 text-sm text-white placeholder-slate-400 border border-white/20 focus:border-glacier-300 focus:outline-none" />
+        </div>
+        <button type="submit" id="login-submit-btn" class="w-full btn-mint py-3.5 rounded-full text-sm font-semibold shadow-mint-glow mt-1">
+          Sign In
+        </button>
+      </form>
+
+      <!-- Create Account Form -->
+      <form id="auth-register-form" onsubmit="handleEmailRegister(event)" class="hidden space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-200 mb-1.5">Account Type *</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="cursor-pointer">
+              <input type="radio" name="reg-account-type" value="normal" checked class="peer sr-only" />
+              <div class="rounded-2xl border border-white/20 bg-abyss-950/60 p-3 text-center peer-checked:border-glacier-300 peer-checked:bg-glacier-300/15 transition-all">
+                <span class="block text-xs font-bold text-white">Normal Account</span>
+                <span class="block text-[10px] text-slate-300 mt-0.5">Browse &amp; buy</span>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="reg-account-type" value="business" class="peer sr-only" />
+              <div class="rounded-2xl border border-white/20 bg-abyss-950/60 p-3 text-center peer-checked:border-glacier-300 peer-checked:bg-glacier-300/15 transition-all">
+                <span class="block text-xs font-bold text-white">Business Account</span>
+                <span class="block text-[10px] text-slate-300 mt-0.5">Run a store &amp; sell</span>
+              </div>
+            </label>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-200 mb-1.5">Full Name *</label>
+          <input required type="text" id="reg-user-name" placeholder="Your full name" class="w-full px-4 py-2.5 rounded-2xl bg-abyss-950/70 text-sm text-white placeholder-slate-400 border border-white/20 focus:border-glacier-300 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-200 mb-1.5">Email Address *</label>
+          <input required type="email" id="reg-user-email" placeholder="you@university.edu.zm" class="w-full px-4 py-2.5 rounded-2xl bg-abyss-950/70 text-sm text-white placeholder-slate-400 border border-white/20 focus:border-glacier-300 focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-200 mb-1.5">Password *</label>
+            <input required type="password" minlength="6" id="reg-user-password" placeholder="Min. 6 characters" class="w-full px-4 py-2.5 rounded-2xl bg-abyss-950/70 text-sm text-white placeholder-slate-400 border border-white/20 focus:border-glacier-300 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-200 mb-1.5">University</label>
+            <select id="reg-user-university" class="w-full px-3.5 py-2.5 rounded-2xl bg-abyss-950/70 text-sm text-white border border-white/20 focus:border-glacier-300 focus:outline-none">
+              <option value="UNZA">UNZA</option>
+              <option value="UNILUS">UNILUS</option>
+              <option value="NIPA">NIPA</option>
+              <option value="LMMU">LMMU</option>
+              <option value="CBU">CBU</option>
+              <option value="NRDC">NRDC</option>
+              <option value="APEX">APEX</option>
+              <option value="Mulungushi University">Mulungushi University</option>
+              <option value="Other Campus">Other Campus</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" id="register-submit-btn" class="w-full btn-mint py-3.5 rounded-full text-sm font-semibold shadow-mint-glow mt-1">
+          Create Profile
+        </button>
+      </form>
+
+      <!-- Account-type step for brand-new Google Sign-In users -->
+      <div id="google-type-step" class="hidden space-y-4">
+        <div class="text-center space-y-1">
+          <p class="text-sm font-bold text-white">Choose Your Account Type</p>
+          <p id="google-pending-email" class="text-xs text-glacier-300"></p>
+          <p class="text-xs text-slate-300">Select how you want to use Student Business Hub.</p>
+        </div>
+        <div class="grid grid-cols-1 gap-3">
+          <button type="button" onclick="completeGoogleSignup('normal')" class="w-full rounded-2xl border border-white/20 bg-abyss-950/70 hover:border-glacier-300 hover:bg-glacier-300/15 p-4 text-left transition-all">
+            <span class="block text-sm font-bold text-white">Normal Account</span>
+            <span class="block text-xs text-slate-300 mt-0.5">Explore student stores, products, and chat on WhatsApp.</span>
+          </button>
+          <button type="button" onclick="completeGoogleSignup('business')" class="w-full rounded-2xl border border-white/20 bg-abyss-950/70 hover:border-glacier-300 hover:bg-glacier-300/15 p-4 text-left transition-all">
+            <span class="block text-sm font-bold text-white">Business Account</span>
+            <span class="block text-xs text-slate-300 mt-0.5">Create and manage your storefront, products, services, and ads.</span>
+          </button>
+        </div>
+        <button type="button" onclick="cancelGoogleSignup()" class="w-full text-xs text-slate-300 hover:text-white underline">
+          Cancel
+        </button>
+      </div>
+
+      <!-- Google Sign-In Option -->
+      <div id="google-signin-section" class="space-y-3">
+        <div class="flex items-center gap-3">
+          <div class="flex-1 h-px bg-white/15"></div>
+          <span class="text-[11px] font-medium uppercase tracking-wider text-slate-300">or</span>
+          <div class="flex-1 h-px bg-white/15"></div>
+        </div>
+        <div class="flex justify-center">
+          <div id="google-signin-btn"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APP SHELL (SHOWN AFTER SIGN-IN) ==================== -->
+  <div id="app-shell" class="hidden min-h-screen w-full flex flex-col">
 
   <!-- ==================== TOP NAVIGATION BAR ==================== -->
   <header class="sticky top-0 z-50 w-full bg-abyss-950 border-b border-white/10 text-white">
@@ -181,7 +321,7 @@
         </button>
       </nav>
 
-      <!-- Header Actions (Search + Light/Dark Toggle + Create Store) -->
+      <!-- Header Actions (Search + Light/Dark Toggle + Account + Create Store) -->
       <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0 relative z-10">
         <button type="button" onclick="focusMarketplaceSearch()" aria-label="Search campus listings" class="w-10 h-10 rounded-full text-slate-200 hover:text-glacier-300 hover:bg-white/10 flex items-center justify-center transition-colors shrink-0">
           <svg class="w-4 h-4 sm:w-5 sm:h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -201,7 +341,15 @@
           </svg>
         </button>
 
-        <button type="button" onclick="openRegisterModal()" class="btn-mint min-h-[40px] px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-mint-glow flex items-center gap-1.5 whitespace-nowrap">
+        <!-- Account Sign Out Button -->
+        <button type="button" onclick="handleSignOut()" id="signout-btn" title="Sign out" class="min-h-[40px] px-3 rounded-full text-[11px] sm:text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/10 border border-white/15 flex items-center gap-1.5 whitespace-nowrap">
+          <span id="header-user-label" class="hidden sm:inline max-w-[110px] truncate">Account</span>
+          <svg class="w-4 h-4 shrink-0 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h5a2 2 0 012 2v1" />
+          </svg>
+        </button>
+
+        <button type="button" id="header-create-store-btn" onclick="openRegisterModal()" class="btn-mint min-h-[40px] px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-mint-glow flex items-center gap-1.5 whitespace-nowrap">
           <span>Create Store</span>
           <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
@@ -447,7 +595,7 @@
             <button onclick="setTypeFilter('product')" id="filter-type-product" class="type-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-abyss-950 text-slatex-600 dark:text-slate-300 border border-slatex-200 dark:border-white/15 hover:bg-glacier-100 transition-all">
               Products
             </button>
-            <button onclick="setTypeFilter('service')" id="filter-type-service" class="type-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-abyss-950 text-slatex-600 dark:text-slate-300 border border-slate-200 dark:border-white/15 hover:bg-glacier-100 transition-all">
+            <button onclick="setTypeFilter('service')" id="filter-type-service" class="type-pill shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-abyss-950 text-slatex-600 dark:text-slate-300 border border-slatex-200 dark:border-white/15 hover:bg-glacier-100 transition-all">
               Services
             </button>
           </div>
@@ -586,7 +734,7 @@
           <option value="Mulungushi University">Mulungushi University</option>
           <option value="Other Campus">Other Campus</option>
         </select>
-        <button onclick="openRegisterModal()" class="btn-abyss dark:bg-glacier-300 dark:text-abyss-950 px-5 py-3 rounded-full text-xs font-semibold self-start sm:self-auto">
+        <button id="directory-create-store-btn" onclick="openRegisterModal()" class="btn-abyss dark:bg-glacier-300 dark:text-abyss-950 px-5 py-3 rounded-full text-xs font-semibold self-start sm:self-auto">
           + List Your Business
         </button>
       </div>
@@ -635,6 +783,8 @@
       </div>
     </div>
   </footer>
+
+  </div> <!-- /#app-shell -->
 
   <!-- ==================== MODAL: BUSINESS PUBLIC PROFILE & GALLERY ==================== -->
   <div id="profile-modal" class="fixed inset-0 z-50 hidden bg-abyss-950/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
@@ -830,8 +980,14 @@
   <script>
     const MY_BIZ_KEY = 'sb_hub_my_business_id';
     const THEME_KEY = 'sb_hub_theme';
+    const AUTH_TOKEN_KEY = 'sb_hub_auth_token';
+    const GOOGLE_CLIENT_ID = '189864318934-2l8qdo6h34popiced4ug8mu3cg29864b.apps.googleusercontent.com';
+
     const appState = {
       myBusinessId: Number(localStorage.getItem(MY_BIZ_KEY)) || null,
+      authToken: localStorage.getItem(AUTH_TOKEN_KEY) || null,
+      currentUser: null,
+      pendingGoogleCredential: null,
       businesses: [],
       listings: [],
       myBusinessDetail: null,
@@ -839,6 +995,243 @@
     };
 
     let currentTypeFilter = 'all';
+
+    // ---------- AUTHENTICATION LOGIC ----------
+    function setAuthMode(mode) {
+      const loginForm = document.getElementById('auth-login-form');
+      const regForm = document.getElementById('auth-register-form');
+      const loginTab = document.getElementById('auth-tab-login');
+      const regTab = document.getElementById('auth-tab-register');
+      document.getElementById('google-type-step').classList.add('hidden');
+      document.getElementById('auth-tabs').classList.remove('hidden');
+      document.getElementById('google-signin-section').classList.remove('hidden');
+
+      if (mode === 'register') {
+        loginForm.classList.add('hidden');
+        regForm.classList.remove('hidden');
+        regTab.className = 'flex-1 py-2 px-3 rounded-full text-xs font-semibold bg-glacier-300 text-abyss-950 transition-all';
+        loginTab.className = 'flex-1 py-2 px-3 rounded-full text-xs font-semibold text-slate-300 hover:text-white transition-all';
+      } else {
+        regForm.classList.add('hidden');
+        loginForm.classList.remove('hidden');
+        loginTab.className = 'flex-1 py-2 px-3 rounded-full text-xs font-semibold bg-glacier-300 text-abyss-950 transition-all';
+        regTab.className = 'flex-1 py-2 px-3 rounded-full text-xs font-semibold text-slate-300 hover:text-white transition-all';
+      }
+    }
+
+    function showAuthGate() {
+      document.getElementById('auth-gate').classList.remove('hidden');
+      document.getElementById('app-shell').classList.add('hidden');
+      initGoogleButton();
+    }
+
+    function showAppShell() {
+      document.getElementById('auth-gate').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      applyUserAccountUI();
+    }
+
+    function applyUserAccountUI() {
+      const user = appState.currentUser;
+      const isBusiness = user && user.account_type === 'business';
+      const labelEl = document.getElementById('header-user-label');
+      if (labelEl && user) {
+        const shortName = (user.full_name || user.email).split(' ')[0];
+        labelEl.textContent = `${shortName} (${isBusiness ? 'Biz' : 'Student'})`;
+      }
+      const headerCreateBtn = document.getElementById('header-create-store-btn');
+      if (headerCreateBtn) {
+        headerCreateBtn.classList.toggle('hidden', !isBusiness);
+      }
+      const dirCreateBtn = document.getElementById('directory-create-store-btn');
+      if (dirCreateBtn) {
+        dirCreateBtn.classList.toggle('hidden', !isBusiness);
+      }
+    }
+
+    function saveSession(token, user) {
+      appState.authToken = token;
+      appState.currentUser = user;
+      localStorage.setItem(AUTH_TOKEN_KEY, token);
+      if (user && user.business_id) {
+        appState.myBusinessId = user.business_id;
+        localStorage.setItem(MY_BIZ_KEY, String(user.business_id));
+      } else if (user && user.account_type === 'normal') {
+        appState.myBusinessId = null;
+        appState.myBusinessDetail = null;
+        localStorage.removeItem(MY_BIZ_KEY);
+      }
+    }
+
+    function clearSession() {
+      appState.authToken = null;
+      appState.currentUser = null;
+      appState.pendingGoogleCredential = null;
+      appState.myBusinessId = null;
+      appState.myBusinessDetail = null;
+      localStorage.removeItem(AUTH_TOKEN_KEY);
+      localStorage.removeItem(MY_BIZ_KEY);
+    }
+
+    async function handleEmailLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('login-submit-btn');
+      btn.disabled = true;
+      try {
+        const res = await apiRequest('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({
+            email: document.getElementById('login-email').value.trim(),
+            password: document.getElementById('login-password').value
+          })
+        });
+        saveSession(res.access_token, res.user);
+        document.getElementById('auth-login-form').reset();
+        showAppShell();
+        showToast(`Welcome back, ${res.user.full_name}!`, 'success');
+        await syncAllData();
+      } catch (err) {
+        showToast(err.message || 'Sign in failed.', 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function handleEmailRegister(e) {
+      e.preventDefault();
+      const btn = document.getElementById('register-submit-btn');
+      btn.disabled = true;
+      try {
+        const selectedType = document.querySelector('input[name="reg-account-type"]:checked')?.value || 'normal';
+        const res = await apiRequest('/api/auth/register', {
+          method: 'POST',
+          body: JSON.stringify({
+            full_name: document.getElementById('reg-user-name').value.trim(),
+            email: document.getElementById('reg-user-email').value.trim(),
+            password: document.getElementById('reg-user-password').value,
+            university: document.getElementById('reg-user-university').value,
+            account_type: selectedType
+          })
+        });
+        saveSession(res.access_token, res.user);
+        document.getElementById('auth-register-form').reset();
+        showAppShell();
+        showToast(`Profile created as ${selectedType === 'business' ? 'Business' : 'Normal'} account!`, 'success');
+        await syncAllData();
+      } catch (err) {
+        showToast(err.message || 'Account creation failed.', 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function initGoogleButton() {
+      const container = document.getElementById('google-signin-btn');
+      if (!container) return;
+      const attemptRender = () => {
+        if (window.google && google.accounts && google.accounts.id) {
+          google.accounts.id.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+            callback: handleGoogleCredentialResponse
+          });
+          container.innerHTML = '';
+          google.accounts.id.renderButton(container, {
+            theme: 'outline',
+            size: 'large',
+            shape: 'pill',
+            text: 'continue_with',
+            width: 300
+          });
+          return true;
+        }
+        return false;
+      };
+      if (!attemptRender()) {
+        let tries = 0;
+        const timer = setInterval(() => {
+          tries += 1;
+          if (attemptRender() || tries > 20) clearInterval(timer);
+        }, 250);
+      }
+    }
+
+    async function handleGoogleCredentialResponse(response) {
+      if (!response || !response.credential) {
+        showToast('Google Sign-In did not return a credential.', 'error');
+        return;
+      }
+      try {
+        const res = await apiRequest('/api/auth/google', {
+          method: 'POST',
+          body: JSON.stringify({ credential: response.credential })
+        });
+        if (res.needs_account_type) {
+          appState.pendingGoogleCredential = response.credential;
+          document.getElementById('google-pending-email').textContent = res.email;
+          document.getElementById('auth-tabs').classList.add('hidden');
+          document.getElementById('auth-login-form').classList.add('hidden');
+          document.getElementById('auth-register-form').classList.add('hidden');
+          document.getElementById('google-signin-section').classList.add('hidden');
+          document.getElementById('google-type-step').classList.remove('hidden');
+          return;
+        }
+        saveSession(res.access_token, res.user);
+        showAppShell();
+        showToast(`Signed in as ${res.user.full_name}!`, 'success');
+        await syncAllData();
+      } catch (err) {
+        showToast(err.message || 'Google Sign-In failed.', 'error');
+      }
+    }
+
+    async function completeGoogleSignup(accountType) {
+      if (!appState.pendingGoogleCredential) return;
+      try {
+        const res = await apiRequest('/api/auth/google', {
+          method: 'POST',
+          body: JSON.stringify({
+            credential: appState.pendingGoogleCredential,
+            account_type: accountType,
+            university: document.getElementById('reg-user-university')?.value || 'UNZA'
+          })
+        });
+        appState.pendingGoogleCredential = null;
+        saveSession(res.access_token, res.user);
+        setAuthMode('login');
+        showAppShell();
+        showToast(`Profile created as ${accountType === 'business' ? 'Business' : 'Normal'} account!`, 'success');
+        await syncAllData();
+      } catch (err) {
+        showToast(err.message || 'Could not finish Google sign-up.', 'error');
+      }
+    }
+
+    function cancelGoogleSignup() {
+      appState.pendingGoogleCredential = null;
+      setAuthMode('login');
+    }
+
+    function handleSignOut() {
+      clearSession();
+      showAuthGate();
+      showToast('You have signed out.', 'info');
+    }
+
+    async function initAuthSession() {
+      if (!appState.authToken) {
+        showAuthGate();
+        return;
+      }
+      try {
+        const user = await apiRequest('/api/auth/me');
+        saveSession(appState.authToken, user);
+        showAppShell();
+        await syncAllData();
+      } catch {
+        clearSession();
+        showAuthGate();
+      }
+    }
 
     // ---------- THEME MANAGEMENT (LIGHT / DARK MODE) ----------
     function applyTheme(theme) {
@@ -976,12 +1369,23 @@
     }
 
     async function apiRequest(url, options = {}) {
+      const authHeaders = appState.authToken
+        ? { Authorization: `Bearer ${appState.authToken}` }
+        : {};
       const response = await fetch(url, {
-        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        headers: {
+          'Content-Type': 'application/json',
+          ...authHeaders,
+          ...(options.headers || {})
+        },
         ...options
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
+        if (response.status === 401 && !url.startsWith('/api/auth/login') && !url.startsWith('/api/auth/register') && !url.startsWith('/api/auth/google')) {
+          clearSession();
+          showAuthGate();
+        }
         throw new Error(data.detail || `Request failed (${response.status})`);
       }
       return data;
@@ -1032,7 +1436,7 @@
 
         appState.listings = [...mappedProducts, ...mappedServices];
 
-        if (appState.myBusinessId) {
+        if (appState.myBusinessId && appState.currentUser?.account_type === 'business') {
           const exists = appState.businesses.some(b => b.id === appState.myBusinessId);
           if (exists) {
             appState.myBusinessDetail = await apiRequest(`/api/businesses/${appState.myBusinessId}`);
@@ -1311,7 +1715,10 @@
           waNumber,
           `Hi ${biz.business_name}, I visited your profile on Student Business (SB Hub) and would like to inquire.`
         );
-        const isOwner = Number(appState.myBusinessId) === Number(biz.id);
+        const isOwner = appState.currentUser?.account_type === 'business' && (
+          biz.owner_user_id === appState.currentUser.id ||
+          (biz.owner_user_id == null && Number(appState.myBusinessId) === Number(biz.id))
+        );
 
         const combinedOfferings = [
           ...(biz.products || []).map(p => ({ ...p, type: 'product', price: p.price_zmw, meta: p.condition })),
@@ -1482,6 +1889,17 @@
     // ---------- MY BUSINESS DASHBOARD ----------
     function renderDashboard() {
       const container = document.getElementById('dashboard-content');
+
+      if (appState.currentUser && appState.currentUser.account_type !== 'business') {
+        container.innerHTML = `
+          <div class="bg-glacier-50 dark:bg-abyss-900 border border-glacier-200 dark:border-white/10 rounded-3xl p-8 sm:p-10 text-center max-w-xl mx-auto space-y-4">
+            <h2 class="text-2xl font-bold text-slatex-900 dark:text-white">Normal Student Account</h2>
+            <p class="text-sm text-slatex-600 dark:text-slate-300">You are signed in with a Normal Account (${escapeHtml(appState.currentUser.email)}). You can browse all listings, view student businesses, and chat with sellers on WhatsApp. To create and manage a storefront, sign in with a Business Account.</p>
+            <button onclick="navigateTo('marketplace')" class="btn-abyss dark:bg-glacier-300 dark:text-abyss-950 px-6 py-3.5 rounded-full text-sm font-semibold">Back to Explore</button>
+          </div>`;
+        return;
+      }
+
       const myBiz = appState.myBusinessDetail;
 
       if (!myBiz) {
@@ -1641,6 +2059,10 @@
 
     // ---------- BUSINESS REGISTRATION & LISTING CREATION ----------
     function openRegisterModal() {
+      if (appState.currentUser && appState.currentUser.account_type !== 'business') {
+        showToast('Create or sign in with a Business Account to register a store.', 'error');
+        return;
+      }
       openModal('register-modal');
     }
 
@@ -1831,7 +2253,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       initTheme();
-      syncAllData();
+      initAuthSession();
     });
   </script>
 </body>
